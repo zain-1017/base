@@ -1,5 +1,5 @@
 /* Bump CACHE on every deploy — the old cache is dropped on activate. */
-const CACHE = 'base-v2';
+const CACHE = 'base-v3';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-180.png'];
 
 self.addEventListener('install', e => {

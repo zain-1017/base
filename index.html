@@ -1106,10 +1106,12 @@ function rangeRows(from,to){
   });
 }
 
-/* Every bill still to leave between today and so many days from now, soonest
-   first. It crosses into next month when the days do, includes an annual bill
-   that lands in the window, and keeps anything past its date that was never
-   ticked off, because that money is still needed. */
+/* Every bill still to leave from today to so many days ahead, soonest first. It
+   crosses into next month when the days do, includes an annual bill that lands in
+   the window, and keeps anything past its date that was never ticked off, because
+   that money is still needed. Money ticks a bill off on the morning it is due;
+   here it counts until the day is over, or until it has been ticked by hand,
+   because today is one of the days being asked about. */
 function dueWithin(days){
   const n=new Date(),y=n.getFullYear(),m=n.getMonth(),dayNow=n.getDate(),ym=ymOf(today());
   const t0=new Date(y,m,dayNow),end=new Date(y,m,dayNow+days),out=[];
@@ -1117,7 +1119,8 @@ function dueWithin(days){
   const add=(l,d,amount,x)=>{if(d<=end)out.push(Object.assign(
     {l:l,on:d,in:Math.round((d-t0)/86400000),amount:amount},x||{}));};
   monthlyLines().forEach(l=>{
-    if(!isPaid(l,ym,dayNow))add(l,on(m,l.day),billAmount(l),{late:l.day<dayNow});
+    const gone=l.day===dayNow?D.meta.paid[paidKey(l,ym)]===true:isPaid(l,ym,dayNow);
+    if(!gone)add(l,on(m,l.day),billAmount(l),{late:l.day<dayNow});
     add(l,on(m+1,l.day),nextMonthAmount(l));
   });
   annualLines().forEach(l=>{
@@ -1347,7 +1350,7 @@ function renderHome(){
     <div class="spacer"></div>`;
 
   const dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),left=dim-dayNow;
-  const week=dueWithin(7),month=dueWithin(left);
+  const week=dueWithin(6),month=dueWithin(left);
   const weekSum=sum(week,b=>b.amount),monthSum=sum(month,b=>b.amount);
   /* Food and fuel are a budget, not a bill, so they are offered beside the
      figure rather than folded into it. */
@@ -1356,14 +1359,15 @@ function renderHome(){
     return p[0]+(p[1]!=='00'?'<small>.'+p[1]+'</small>':'');};
   const cell=(label,to,n,days)=>`<button class="cell" onclick="go('money')">
       <div class="nl">${label}</div><div class="n">${big(n)}</div>
-      <div class="nt">to ${to}</div>
+      <div class="nt">${to}</div>
       ${perDay?`<div class="nt"><b>${money(n+perDay*days)}</b> with food and fuel</div>`:''}</button>`;
   const on=n=>{const d=new Date(now.getFullYear(),now.getMonth(),dayNow+n);
     return DAYS[d.getDay()].slice(0,3)+' '+d.getDate()+' '+MONS[d.getMonth()];};
+  const range=n=>on(0).replace(/ \w+$/,'')+' to '+on(n);      // seven dates, today being the first
 
   let h=`<div class="top"><h1>${DAYS[now.getDay()]}</h1>
     <div class="meta">${dayNow} ${MONS[now.getMonth()].toUpperCase()}</div></div>
-  <div class="need">${cell('Next 7 days',on(7),weekSum,7)}${cell('To month end',on(left),monthSum,left+1)}</div>`;
+  <div class="need">${cell('Next 7 days',range(6),weekSum,7)}${cell('To month end',left?'to '+on(left):'today only',monthSum,left+1)}</div>`;
 
   /* Fourteen days ending today, so each column is one weekday and the last
      square is always now. */

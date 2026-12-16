@@ -8,9 +8,10 @@ the browser on that device.
 
 **Home answers two questions and then gets out of the way.** What do I need for
 the next seven days, and what do I need to the end of the month: the bills still
-to leave, with the same figure including food and fuel underneath. The week
-crosses into next month when the days do, and a yearly bill counts when it lands
-in the window. Below that, the last fourteen days at the gym as squares, one
+to leave, with the same figure including food and fuel underneath. Seven days
+means today and the six after it, and a bill due today counts until the day is
+over. The week crosses into next month when the days do, and a yearly bill counts
+when it lands in the window. Below that, the last fourteen days at the gym as squares, one
 column per weekday, with a button that starts a session. Then the week's bills,
 anything with a date on it that needs you, the pinned goal, and a line to write
 something down — put a `£` in it and it files as a spend.
