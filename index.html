@@ -43,7 +43,7 @@ body{height:100%;background:var(--bg);color:var(--ink);
   border:1px solid var(--line2);border-radius:13px;height:26px;padding:0 12px;flex-shrink:0}
 #bar button:active{background:var(--hl)}
 #app{position:fixed;top:calc(var(--safe-t) + 39px);left:0;right:0;
-  bottom:calc(50px + var(--safe-b));overflow-y:auto;-webkit-overflow-scrolling:touch}
+  bottom:calc(50px + var(--safe-b) + var(--dock,0px));overflow-y:auto;-webkit-overflow-scrolling:touch}
 /* Pinching the page drags the fixed chrome around with it and no amount of
    counter-transforming wins that fight on iOS. So the page does not zoom at
    all — the content inside it does, under a control the app owns, and the top
@@ -82,7 +82,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
    for the reference sections underneath, which really are separate. */
 .lab.tight{padding:17px 16px 7px;margin-top:0;border-top:1px solid var(--line)}
 .lab.foldable.tight{padding-top:15px;padding-bottom:13px}
-.lab .r{margin-left:auto;font-weight:800;color:var(--dim);letter-spacing:.6px;font-size:9px}
+.lab .r{margin-left:auto;font-weight:800;color:var(--mut);letter-spacing:.6px;font-size:9px}
 .lab button{font-size:9px;font-weight:800;letter-spacing:.8px;color:var(--ink);
   border-bottom:1px solid var(--line2);padding-bottom:1px}
 .lab button.on{color:var(--crit);border-color:var(--crit)}
@@ -237,6 +237,21 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .chart .cx{font-size:10px;font-weight:700;color:var(--mut);line-height:1.5;margin-top:12px}
 .chart .cx b{color:var(--ink);font-weight:800}
 
+/* ── home: the two figures, then the gym ───────────────────── */
+.need{display:flex}
+.need .cell{flex:1;min-width:0;padding:20px 10px 18px 16px;text-align:left;border-left:1px solid var(--line)}
+.need .cell:first-child{border-left:none}
+.need .cell:active{background:var(--hl)}
+.need .nl{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.need .n{font-size:38px;font-weight:300;letter-spacing:-2px;line-height:1;margin:9px 0 8px}
+.need .n small{font-size:20px;font-weight:400;letter-spacing:-.5px;color:var(--mut)}
+.need .nt{font-size:11px;font-weight:600;color:var(--mut);line-height:1.5}
+.need .nt b{color:var(--ink);font-weight:800}
+.gymgo{display:flex;align-items:center;gap:12px;padding:13px 16px 4px}
+.gymgo span{flex:1;font-size:13px;font-weight:600;color:var(--mut)}
+.gymgo button{height:44px;padding:0 20px;border-radius:22px;background:var(--ink);color:var(--bg);
+  font-size:12px;font-weight:800;letter-spacing:.8px;flex-shrink:0}
+
 /* ── stat strip ────────────────────────────────────────────── */
 .strip{display:flex;border-top:1px solid var(--line)}
 .strip div,.strip .cell{flex:1;padding:14px 8px;text-align:center;border-left:1px solid var(--line);min-width:0}
@@ -317,12 +332,6 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .kv .v.crit{color:var(--crit)}
 .kv .v.pos{color:var(--pos)}
 
-/* ── the exercise sheet. Dense on purpose. ─────────────────── */
-.search{position:sticky;top:0;z-index:22;background:var(--bg);padding:8px 12px 7px;
-  display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
-.search input{flex:1;height:36px;border:1px solid var(--line2);border-radius:9px;padding:0 12px;
-  background:var(--hl);font-size:16px;font-weight:500}
-.search .x{font-size:11px;font-weight:800;color:var(--mut);letter-spacing:.5px;padding:0 4px}
 /* Three pages behind one tab. */
 .hnav{display:flex;gap:0;border-bottom:1px solid var(--line2);background:var(--bg);
   position:sticky;top:0;z-index:24}
@@ -331,109 +340,103 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .hnav button.on{color:var(--ink);border-bottom-color:var(--ink)}
 .hnav button:active{background:var(--hl)}
 
-.jump{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);
-  display:flex;gap:6px;padding:7px 12px;overflow-x:auto;scrollbar-width:none}
-.jump::-webkit-scrollbar{display:none}
-.jump button{flex-shrink:0;height:28px;padding:0 12px;border-radius:14px;background:var(--hl);
-  border:1px solid var(--line);font-size:11px;font-weight:800;letter-spacing:.6px;color:var(--mut)}
-.jump button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* ── finding a lift: names, and nothing else ───────────────── */
+.find{position:sticky;top:45px;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);
+  display:flex;gap:6px;padding:8px 12px;overflow-x:auto;scrollbar-width:none;align-items:center}
+.find::-webkit-scrollbar{display:none}
+.find button{flex:none;height:38px;padding:0 14px;border-radius:19px;background:var(--hl);
+  font-size:13.5px;font-weight:700;color:var(--mut)}
+.find button.on{background:var(--ink);color:var(--bg)}
+.find input{flex:1;min-width:0;height:38px;border-radius:19px;background:var(--hl);padding:0 15px;font-size:16px}
+.find b{font-size:19px;font-weight:800;letter-spacing:-.4px;padding-left:7px}
+.part{font-size:13.5px;font-weight:700;color:var(--mut);padding:17px 16px 7px}
+.lf{display:flex;align-items:center;width:100%;min-height:48px;padding:0 16px;text-align:left;
+  border-top:1px solid var(--line);font-size:17px;font-weight:600;letter-spacing:-.25px;scroll-margin:150px 0 6px}
+.lf span{flex:1;min-width:0}
+.lf small{font-size:13.5px;font-weight:600;letter-spacing:0;color:var(--mut);flex-shrink:0;padding-left:12px}
+.lf.sel{background:var(--ink);color:var(--bg)}
+.lf.sel small{color:inherit}
+.lf.two span{padding:10px 0}
+.lf.two b{display:block;font-weight:600}
+.lf.two span small{display:block;padding:0;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-.grp{display:flex;align-items:center;gap:8px;padding:14px 14px 5px;cursor:pointer;width:100%;text-align:left}
-.grp .gname{font-size:14px;font-weight:800;letter-spacing:-.3px}
-.grp .gcount{margin-left:auto;font-size:10px;font-weight:800;color:var(--dim)}
-.grp .gchev{width:11px;height:11px;stroke:var(--dim);fill:none;stroke-width:3;stroke-linecap:round;
-  stroke-linejoin:round;flex-shrink:0;transition:transform .16s;transform:rotate(90deg)}
-.grp.shut .gchev{transform:rotate(0)}
-.bph{background:var(--hl);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  display:grid;align-items:center;padding:4px 12px 4px 14px;
-  font-size:9px;font-weight:800;letter-spacing:1.1px;color:var(--mut)}
-.bph,.r-main{grid-template-columns:1fr 46px 50px 62px;column-gap:6px}
-.bph .num{text-align:right}
-.bph .pctb{color:var(--ink);text-decoration:underline;text-underline-offset:2px;
-  font-size:9px;font-weight:800;letter-spacing:1.1px}
-.r{border-bottom:1px solid var(--line);padding:0 12px 0 14px}
-.r.open{background:var(--hl)}
-.r-main{display:grid;align-items:baseline;padding:6px 0;line-height:1.2;width:100%;text-align:left}
-.r-nm{font-size:13px;font-weight:600;letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis;
-  white-space:nowrap;min-width:0}
-.r-n{text-align:right;font-size:13px;font-weight:700;letter-spacing:-.3px}
-.r-n.kg{font-size:14px;font-weight:800}
-.r-n.nx{color:var(--pos)}
-.r-n.none{color:var(--dim);font-weight:500}
+/* ── the dock: a lift's panel over one thin line of clock ──── */
+#wk{position:fixed;left:0;right:0;bottom:calc(50px + var(--safe-b));z-index:34;display:none;
+  background:var(--float);border-top:1px solid var(--line2);box-shadow:0 -8px 26px rgba(0,0,0,.14)}
+#wk.on{display:block}
+#wk input{background:none}
+.panel{padding:0 16px;max-height:calc(100vh - 290px);min-height:44px;overflow-y:auto}
+.ptop{display:flex;align-items:center;gap:11px;min-height:44px;width:100%;text-align:left}
+.ptop b{flex:1;min-width:0;font-size:18px;font-weight:800;letter-spacing:-.4px;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.ptop small{font-size:13px;font-weight:600;color:var(--mut);flex-shrink:0}
+.ptop .lnk{height:44px;font-size:13px;font-weight:700;color:var(--mut);flex-shrink:0}
+.facts{display:flex;gap:16px;margin-bottom:9px}
+.facts>*{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:0;
+  font-size:13px;font-weight:600;line-height:1.35;min-height:36px}
+.facts i{font-style:normal;font-size:12px;font-weight:500;color:var(--mut)}
+.phist{border-top:1px solid var(--line);padding:5px 0 9px}
+.phist>div{display:flex;gap:10px;font-size:13px;padding:4px 0}
+.phist span{width:88px;flex-shrink:0;color:var(--mut)} .phist span.w{width:auto}
+.phist b{flex:1;min-width:0;font-weight:600}
+.phist .pnote{gap:8px;padding-top:7px}
+.pnote input{flex:1;min-width:0;height:40px;border:1px solid var(--line2);border-radius:11px;padding:0 12px;font-size:16px}
+.pnote button{height:40px;padding:0 13px;border:1px solid var(--line2);border-radius:11px;font-size:13px;font-weight:700;flex-shrink:0}
+.wt{display:flex;align-items:center;gap:8px}
+.wt button{width:60px;height:50px;border:1px solid var(--line2);border-radius:13px;font-size:24px;flex-shrink:0}
+.wt button:active,.pad button:active{background:var(--ink);color:var(--bg)}
+.wt label{flex:1;min-width:0;height:50px;line-height:50px;display:flex;align-items:baseline;justify-content:center;
+  gap:5px;font-size:13px;font-weight:600;color:var(--mut)}
+.wt input{text-align:center;font-size:34px;font-weight:300;letter-spacing:-1.5px;color:var(--ink);padding:0}
+#wk input[type=number],.slen input{-moz-appearance:textfield;appearance:textfield}
+#wk input::-webkit-inner-spin-button,.slen input::-webkit-inner-spin-button{display:none}
+.wt .hold{flex:1;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.wt .hold.on{background:var(--ink);color:var(--bg)}
+.psets{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:9px}
+.psets::-webkit-scrollbar{display:none}
+.psets button{flex:none;height:34px;padding:0 11px;border-radius:9px;background:var(--ink);color:var(--bg);
+  font-size:13px;font-weight:700}
+.psets .ed{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.say{display:flex;gap:14px;font-size:13px;font-weight:600;color:var(--mut);padding:8px 0 6px}
+.say span{flex:1}
+.say.bad{color:var(--crit)} .say.good{color:var(--pos)}
+.say button{font-weight:700;text-decoration:underline;text-underline-offset:2px;padding:8px 0;margin:-8px 0}
+.pad{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;padding-bottom:10px}
+.pad button{height:46px;border-radius:11px;background:var(--hl);font-size:17px;font-weight:700}
+.pad button.t{background:none;box-shadow:inset 0 0 0 2px var(--ink)}
+.oth{display:flex;gap:8px;padding-bottom:10px}
+.oth input{flex:1;min-width:0;height:50px;border:1px solid var(--line2);border-radius:13px;text-align:center;
+  font-size:22px;font-weight:700}
+.oth button{height:50px;padding:0 20px;border:1px solid var(--line2);border-radius:13px;font-size:14px;font-weight:700}
+.clk{display:flex;align-items:center;gap:16px;min-height:46px;padding:0 16px;font-size:14px;font-weight:700;
+  font-variant-numeric:tabular-nums}
+.panel+.clk{border-top:1px solid var(--line)}
+.clk i{font-style:normal;font-weight:500;color:var(--mut);margin-right:5px}
+.clk .w,.clk .rest{flex:1;text-align:left;height:46px;line-height:46px}
+.clk .over{color:var(--crit)}
+.clk input{width:34px;height:32px;padding:0;text-align:center;font-size:16px;font-weight:700;margin:0 2px 0 -3px}
+.clk button:not(.rest){height:34px;padding:0 17px;border-radius:17px;border:1px solid var(--line2);font-size:13.5px;font-weight:700}
+.oth .go,.clk .go,.sadd .go{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+@media (max-height:660px){.pad button,.wt button,.wt label{height:42px}.wt label{line-height:42px}}
 
-/* ── the logger. One weight, then reps. Nothing else in the way. ── */
-.log{padding:8px 0 14px}
-.lglab{font-size:8.5px;font-weight:800;letter-spacing:1.1px;color:var(--mut);
-  text-transform:uppercase;margin-bottom:6px}
-.lgw{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:11px}
-.lgw .stp{width:44px;height:48px;border:1px solid var(--line2);border-radius:11px;
-  font-size:22px;font-weight:500;background:var(--bg);flex-shrink:0}
-.lgw .stp:active{background:var(--line2)}
-.lgw .wnum{width:92px;height:48px;border:1px solid var(--line2);border-radius:11px;text-align:center;
-  font-size:22px;font-weight:800;background:var(--bg);flex-shrink:0}
-.lgw .wu{font-size:10px;font-weight:800;color:var(--mut);letter-spacing:.8px}
-.lgw .wchip{height:28px;padding:0 10px;border-radius:14px;border:1px solid var(--line2);
-  font-size:10px;font-weight:800;color:var(--mut);letter-spacing:.2px}
-.lgw .wchip:active{background:var(--line2);color:var(--ink)}
-.lgs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:11px}
-.setbox{width:56px;height:52px;border:1px solid var(--line2);border-radius:11px;text-align:center;
-  font-size:20px;font-weight:800;background:var(--bg)}
-.setbox.done{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.setbox::placeholder{color:var(--dim);font-weight:500}
-.setadd{width:56px;height:52px;border:1px dashed var(--line2);border-radius:11px;
-  font-size:20px;font-weight:500;color:var(--mut)}
-.lgm{font-size:10.5px;font-weight:700;color:var(--mut);line-height:1.6;margin-bottom:10px}
-.lgm b{color:var(--ink);font-weight:800}
-.lgn{width:100%;height:40px;border:1px solid var(--line2);border-radius:10px;padding:0 11px;
-  font-size:15px;font-weight:600;background:var(--bg);margin-bottom:10px}
-.lgh{border-top:1px solid var(--line2);padding-top:4px}
-.lgr{display:flex;align-items:baseline;gap:9px;padding:6px 0;font-size:12px}
-.lgr .d{font-size:10px;font-weight:800;color:var(--mut);width:54px;flex-shrink:0}
-.lgr .s{flex:1;font-weight:700}
-.lgr .w{font-size:10.5px;font-weight:700;color:var(--dim)}
-.lgr .x{font-size:11px;color:var(--dim);font-weight:700;padding:0 3px}
-.lgr .x:active{color:var(--crit)}
-.lgacts{display:flex;gap:8px;margin-top:10px}
-.lgacts button{flex:1;height:38px;border:1px solid var(--line2);border-radius:10px;font-size:10px;
-  font-weight:800;letter-spacing:.9px;color:var(--mut)}
-
-/* ── the bar you use between sets ─────────────────────────────── */
-.wkpad{height:152px}
-#wk{position:fixed;left:8px;right:8px;bottom:calc(56px + var(--safe-b));z-index:34;
-  display:none;flex-direction:column;gap:8px;padding:11px 11px 10px;
-  background:var(--float);border:1px solid var(--line2);border-radius:16px;
-  box-shadow:0 10px 34px rgba(0,0,0,.6)}
-#wk.on{display:flex}
-#wk .wkrow{display:flex;align-items:center;gap:8px}
-#wk .wkgo{min-width:94px;height:55px;border-radius:14px;background:var(--ink);color:var(--bg);
-  font-size:18px;font-weight:800;letter-spacing:-.2px;padding:0 10px;font-variant-numeric:tabular-nums}
-#wk .wkgo.over{background:var(--crit);color:#fff}
-#wk .wkm{display:flex;gap:4px;height:55px;padding:0 11px;flex-shrink:0;
-  border:1px solid var(--line2);border-radius:14px;align-items:center}
-#wk .wkm input{width:31px;height:53px;border:none;background:none;text-align:right;
-  font-size:19px;font-weight:800;color:var(--ink);padding:0}
-#wk .wkm i{font-style:normal;font-size:10px;font-weight:800;color:var(--mut);letter-spacing:.6px}
-#wk .wkC{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px;
-  overflow:hidden;padding:0 2px}
-#wk .wkC span{font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.2px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#wk .wkC b{color:var(--ink);font-weight:800;letter-spacing:.6px}
-#wk .wkC .idle{color:var(--dim);font-weight:600}
-#wk .wksw{min-width:91px;height:55px;border-radius:14px;border:1px solid var(--line2);
-  font-size:18px;font-weight:800;letter-spacing:-.2px;color:var(--ink);padding:0 8px;
-  font-variant-numeric:tabular-nums;flex-shrink:0}
-#wk .wksw.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#wk .wkrow2{display:flex;gap:8px}
-#wk .wkx{flex:1;height:41px;border-radius:12px;border:1px solid var(--line2);
-  font-size:12px;font-weight:800;letter-spacing:.8px;color:var(--mut)}
-#wk .wkx:active{background:var(--hl);color:var(--ink)}
-#wk .wkx:disabled{opacity:.32}
+/* ── sessions ──────────────────────────────────────────────── */
+.sadd{display:flex;gap:8px;padding:14px 16px 8px}
+.sadd button,.sadd input{flex:1;min-width:0;height:46px;border:1px solid var(--line2);border-radius:13px;
+  font-size:15px;font-weight:700;text-align:center}
+.sadd input{font-size:16px;padding:0 12px}
+.sadd input.tx{text-align:left;font-weight:500}
+.slen{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;
+  font-size:14px;font-weight:600;color:var(--mut)}
+.slen i{display:block;font-style:normal;font-weight:500;font-size:12.5px;margin-top:2px}
+.slen label{flex-shrink:0}
+.slen input{width:62px;height:42px;border:1px solid var(--line2);border-radius:11px;text-align:center;
+  font-size:17px;font-weight:700;color:var(--ink);margin-right:7px}
 
 /* ── calendar ──────────────────────────────────────────────── */
 .cal-nav{display:flex;align-items:center;justify-content:space-between;padding:13px 18px 9px}
 .cal-nav button{width:40px;height:40px;font-size:22px;font-weight:500;border-radius:10px}
 .cal-nav button:active{background:var(--hl)}
-.cal-nav .mo{font-size:10px;font-weight:800;letter-spacing:.6px;color:var(--mut);text-transform:uppercase}
+.cal-nav b{font-size:18px;font-weight:800;letter-spacing:-.4px}
 .dow{display:grid;grid-template-columns:repeat(7,1fr);padding:0 12px}
 .dow div{text-align:center;font-size:9.5px;font-weight:800;color:var(--mut);padding:3px 0}
 .grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:0 12px}
@@ -503,7 +506,7 @@ table.g td.act button:active{color:var(--crit)}
   stroke-linecap:round;stroke-linejoin:round}
 .ni.on{color:var(--ink)}
 
-.toast{position:fixed;left:50%;bottom:calc(64px + var(--safe-b));transform:translateX(-50%) translateY(8px);
+.toast{position:fixed;left:50%;bottom:calc(64px + var(--safe-b) + var(--dock,0px));transform:translateX(-50%) translateY(8px);
   background:var(--ink);color:var(--bg);font-size:12px;font-weight:700;padding:10px 15px;
   border-radius:9px;opacity:0;transition:opacity .2s,transform .2s;z-index:99;pointer-events:none;
   white-space:nowrap;display:inline-flex;align-items:center;gap:11px;max-width:88vw}
@@ -576,8 +579,7 @@ const BLANK={schema:2,ledger:[],debts:[],entries:[],targets:[],
              nutrition:{kcal:0,protein:0,carbs:0,fat:0},recipes:[],staples:[],
              settings:Object.assign({},DEFAULTS),meta:{paid:{}}};
 let D=JSON.parse(JSON.stringify(BLANK));
-let TAB='home', DRAFT='', Q='', MANAGE=false, CALM=null, OPEN=null, JUMP='', RFROM=null, RTO=null;
-const DRAFTS={};
+let TAB='home', DRAFT='', Q='', MANAGE=false, CALM=null, JUMP='', RFROM=null, RTO=null;
 
 const uid=p=>(p||'x')+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -596,6 +598,7 @@ function load(){
   let raw=null;
   try{raw=localStorage.getItem(KEY)||localStorage.getItem(BKEY)
         ||OLDKEYS.map(k=>localStorage.getItem(k)).filter(Boolean)[0];}catch(e){}
+  keepFirst(raw);
   if(raw){
     try{ adopt(JSON.parse(raw)); }catch(e){ console.error('load',e); }
   }
@@ -644,22 +647,43 @@ function attachCatalogue(){
     ['name','cat','bp','type'].forEach(k=>{if(e[k]==null)e[k]=c[k];});
   });
 }
-/* Forgot to hit stop and the clock ran overnight. End it at the last set
-   actually logged that day rather than inventing a duration; if nothing was
-   logged, the workout never really happened, so drop it. */
+/* Forgot to hit finish and the clock ran overnight. You still went, so the day
+   is kept. It ends at the last set logged; with nothing logged the length is
+   unknown, and is stored as unknown rather than made up. */
 function closeStaleWorkout(){
   const w=D.workout;if(!w)return;
   const d=ymd(new Date(w.start));
   if(d===today())return;
   const ends=D.logs.filter(l=>l.date===d).map(l=>l.ts||0);
   const end=ends.length?Math.max.apply(null,ends):0;
-  if(end>w.start)D.sessions.push({id:uid('s'),date:d,start:w.start,end:end});
+  D.sessions.push({id:uid('s'),date:d,start:w.start,end:end>w.start?end:null});
   D.workout=null;
 }
 /* base_v1_bak was written at the same moment as base_v1 with the same content,
    so it was a copy rather than a previous version and no use at all when an
    import wiped the lot. This one is taken *before* anything destructive and is
    never touched by save(). */
+/* Taken once, before this version has read a thing, and never written again:
+   the stored text exactly as the version before left it. Settings can load it
+   back, and shows what would change first. */
+const KEEPKEY='base_v1_before_dec26';
+function keepFirst(raw){
+  try{
+    if(raw&&!localStorage.getItem(KEEPKEY))
+      localStorage.setItem(KEEPKEY,JSON.stringify({at:Date.now(),raw:raw}));
+  }catch(e){console.error('keep',e);}
+}
+function keptCopy(){
+  try{
+    const k=JSON.parse(localStorage.getItem(KEEPKEY)||'null');
+    return k&&k.raw?{at:k.at,data:JSON.parse(k.raw)}:null;
+  }catch(e){return null;}
+}
+function loadKept(){
+  const k=keptCopy();if(!k)return;
+  PENDING={data:k.data,name:'Copy from before the update, '+niceDay(ymd(new Date(k.at)))};
+  importSheet();
+}
 const UNDOKEY='base_v1_undo';
 function snapshot(reason){
   try{localStorage.setItem(UNDOKEY,JSON.stringify({at:Date.now(),reason:reason,data:D}));}
@@ -720,8 +744,8 @@ function money(n,dp){
 }
 const pct=n=>Math.round(clamp(n,0,1)*100)+'%';
 const MONS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const DOW=['M','T','W','T','F','S','S'];
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 function monLabel(y,m){return MONS[m]+" '"+String(y).slice(2);}  // the apostrophe stops "Jul 30" reading as a date
 function ordinal(n){const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]);}
 function fmtKg(n){if(n==null)return'0';const r=Math.round(n*100)/100;
@@ -1082,6 +1106,28 @@ function rangeRows(from,to){
   });
 }
 
+/* Every bill still to leave between today and so many days from now, soonest
+   first. It crosses into next month when the days do, includes an annual bill
+   that lands in the window, and keeps anything past its date that was never
+   ticked off, because that money is still needed. */
+function dueWithin(days){
+  const n=new Date(),y=n.getFullYear(),m=n.getMonth(),dayNow=n.getDate(),ym=ymOf(today());
+  const t0=new Date(y,m,dayNow),end=new Date(y,m,dayNow+days),out=[];
+  const on=(mo,day)=>new Date(y,mo,Math.min(day,new Date(y,mo+1,0).getDate()));
+  const add=(l,d,amount,x)=>{if(d<=end)out.push(Object.assign(
+    {l:l,on:d,in:Math.round((d-t0)/86400000),amount:amount},x||{}));};
+  monthlyLines().forEach(l=>{
+    if(!isPaid(l,ym,dayNow))add(l,on(m,l.day),billAmount(l),{late:l.day<dayNow});
+    add(l,on(m+1,l.day),nextMonthAmount(l));
+  });
+  annualLines().forEach(l=>{
+    let d=new Date(y,(l.month|0)-1,l.day||1);
+    if(d<t0)d=new Date(y+1,(l.month|0)-1,l.day||1);
+    add(l,d,+l.amount||0,{annual:true});
+  });
+  return out.sort((a,b)=>a.on-b.on);
+}
+
 const annualTotal=()=>sum(annualLines(),l=>+l.amount||0);
 const annualPerMonth=()=>annualTotal()/12;
 function outgoings(){
@@ -1185,37 +1231,22 @@ function stepUp(v,e){const i=incOf(e);if(!i)return Math.round(v)+1;
    pretend it does. */
 const epley=(w,r)=>(!w||!r||r>15)?0:w*(1+r/30);
 function logsFor(id){return D.logs.filter(l=>l.exId===id).sort((a,b)=>b.date.localeCompare(a.date)||b.ts-a.ts);}
-const todayLog=id=>D.logs.find(l=>l.exId===id&&l.date===today())||null;
 function estMax(e){
   let best=0;
   logsFor(e.id).slice(0,12).forEach(l=>(l.sets||[]).forEach(s=>{
     const v=epley(s.w!=null?s.w:l.w,s.reps);if(v>best)best=v;}));
   return best;
 }
-function bestEffort(e){
-  let best=null;
-  logsFor(e.id).forEach(l=>(l.sets||[]).forEach(s=>{
-    const w=s.w!=null?s.w:l.w,v=epley(w,s.reps);
-    if(v&&(!best||v>best.v))best={v:v,w:w,reps:s.reps,date:l.date};}));
-  return best;
-}
-function lastSession(e,incToday){
-  const ls=logsFor(e.id).filter(l=>incToday||l.date!==today());
-  return ls.length?ls[0]:null;
-}
-/* What to put on the bar next. Hit the rep goal on every set last time and
-   it steps the weight up; otherwise it holds and tells you what's left. */
-function nextWeight(e){
-  const goal=+D.settings.repGoal||12;
-  const last=lastSession(e,false);
-  if(!last||!(last.sets||[]).length)return null;
-  const w=last.sets[0].w!=null?last.sets[0].w:last.w;
-  if(w==null)return null;
-  const allHit=last.sets.every(s=>(s.reps||0)>=goal);
-  return allHit?{w:stepUp(w,e),up:true}:{w:w,up:false};
-}
 const sessionsOn=ds=>D.sessions.filter(s=>s.date===ds);
-const trainedOn=ds=>D.logs.some(l=>l.date===ds)||sessionsOn(ds).length>0;
+/* Pressing start is what counts as going. A session still running has no
+   record yet, so it is read straight off the clock. */
+const trainedOn=ds=>D.logs.some(l=>l.date===ds)||sessionsOn(ds).length>0
+  ||!!(D.workout&&ymd(new Date(D.workout.start))===ds);
+function lastTrained(){
+  if(trainedOn(today()))return 0;
+  const past=D.logs.concat(D.sessions).map(x=>x.date).filter(d=>d<=today()).sort();
+  return past.length?daysBetween(past[past.length-1],today()):null;
+}
 function trainedThisWeek(){
   const n=new Date(),dow=(n.getDay()+6)%7,out=[];
   for(let i=0;i<7;i++){
@@ -1259,7 +1290,7 @@ const PAGES={home:renderHome,money:renderMoney,health:renderHealth,car:renderCar
    whether or not you were already somewhere inside it. */
 function go(t){
   const same=TAB===t;
-  TAB=t;MANAGE=false;Q='';HSUB='gym';OPEN=null;JUMP='';CALM=null;
+  TAB=t;MANAGE=false;Q='';HSUB='gym';SDAY=ADDTO=null;ASK=SEEK=false;JUMP='';CALM=null;calmPanel();
   render();haptic(5);
   const app=document.getElementById('app');
   if(same)app.scrollTo({top:0,behavior:'smooth'});else app.scrollTop=0;
@@ -1278,10 +1309,11 @@ function render(){
   if(first)first.classList.add('first');
   ['home','money','health','car','goals','set'].forEach(t=>
     document.getElementById('ni-'+t).classList.toggle('on',t===TAB));
-  if(TAB!=='home')app.scrollTop=y;
+  QUIET=Math.max(QUIET,Date.now()+250);
   const ta=document.getElementById('capin');
   if(ta){ta.value=DRAFT;autoGrow(ta);}
-  paintWorkoutBar();
+  paintDock();
+  app.scrollTop=y;
 }
 const ZOOMS=[0.85,0.925,1,1.1,1.25,1.4];
 const zoomLevel=()=>{const z=+D.settings.zoom;return ZOOMS.indexOf(z)>=0?z:1;};
@@ -1303,7 +1335,7 @@ const toggleManage=()=>{MANAGE=!MANAGE;haptic(6);render();};
 
 /* ═══ HOME — the day's page ═══════════════════════════════════ */
 function renderHome(){
-  const now=new Date(),ds=today(),ym=ymOf(ds),dayNow=now.getDate();
+  const now=new Date(),ds=today(),dayNow=now.getDate();
 
   if(isEmpty())return `<div class="top"><h1>BASE</h1><div class="meta">EMPTY</div></div>
     <div class="empty"><h3>Nothing in here yet</h3>
@@ -1314,39 +1346,56 @@ function renderHome(){
       onclick="editLedger(null,'monthly')">Add your first bill</button></div>
     <div class="spacer"></div>`;
 
-  const net=netPosition(),lines=monthlyLines();
-  const paidLines=lines.filter(l=>isPaid(l,ym,dayNow));
-  const paidSum=sum(paidLines,billAmount);
+  const dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),left=dim-dayNow;
+  const week=dueWithin(7),month=dueWithin(left);
+  const weekSum=sum(week,b=>b.amount),monthSum=sum(month,b=>b.amount);
+  /* Food and fuel are a budget, not a bill, so they are offered beside the
+     figure rather than folded into it. */
+  const perDay=((+D.settings.food||0)+(+D.settings.fuel||0))/dim;
+  const big=n=>{const p=money(n,true).split('.');      // pence small, or four figures will not fit
+    return p[0]+(p[1]!=='00'?'<small>.'+p[1]+'</small>':'');};
+  const cell=(label,to,n,days)=>`<button class="cell" onclick="go('money')">
+      <div class="nl">${label}</div><div class="n">${big(n)}</div>
+      <div class="nt">to ${to}</div>
+      ${perDay?`<div class="nt"><b>${money(n+perDay*days)}</b> with food and fuel</div>`:''}</button>`;
+  const on=n=>{const d=new Date(now.getFullYear(),now.getMonth(),dayNow+n);
+    return DAYS[d.getDay()].slice(0,3)+' '+d.getDate()+' '+MONS[d.getMonth()];};
 
-  /* Next seven days of bills, wrapping into next month so the end of a month
-     never looks deceptively quiet. */
-  const soon=[];
-  lines.forEach(l=>{
-    let dd=l.day-dayNow;
-    if(dd<0)dd+=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
-    if(dd<=7)soon.push({l:l,in:dd});
+  let h=`<div class="top"><h1>${DAYS[now.getDay()]}</h1>
+    <div class="meta">${dayNow} ${MONS[now.getMonth()].toUpperCase()}</div></div>
+  <div class="need">${cell('Next 7 days',on(7),weekSum,7)}${cell('To month end',on(left),monthSum,left+1)}</div>`;
+
+  /* Fourteen days ending today, so each column is one weekday and the last
+     square is always now. */
+  const days=[];
+  for(let i=13;i>=0;i--)days.push(new Date(now.getFullYear(),now.getMonth(),dayNow-i));
+  const went=days.filter(d=>trainedOn(ymd(d))).length,ago=lastTrained();
+  h+=`<div class="lab">Gym<span class="r">${went} OF THE LAST 14 DAYS</span></div>
+    <div class="dow">${days.slice(0,7).map(d=>`<div>${DAYS[d.getDay()][0]}</div>`).join('')}</div>
+    <div class="grid7">${days.map(d=>{
+      const k=ymd(d),w=trainedOn(k);
+      return `<button class="cd${w?' went':''}${k===ds?' today':''}" onclick="openDay('${k}')"
+        aria-label="${DAYS[d.getDay()]} ${d.getDate()} ${MONS[d.getMonth()]}, ${w?'went to the gym':'no gym'}">${d.getDate()}</button>`;
+    }).join('')}</div>
+    <div class="gymgo"><span>${D.workout?'You are there now':ago==null?'Nothing logged yet'
+        :ago===0?'You went today':ago===1?'Last went yesterday':'Last went '+ago+' days ago'}</span>
+      <button onclick="${D.workout?"go('health')":'startFromHome()'}">${D.workout?'OPEN':'START GYM'}</button></div>`;
+
+  h+=`<div class="lab">Bills, next 7 days<span class="r">${week.length||''}</span></div>`;
+  if(!week.length)h+=`<div class="row"><div class="nm" style="color:var(--mut)">Nothing due</div></div>`;
+  week.forEach(b=>{
+    h+=`<div class="row"><span class="d">${b.annual?MONS[b.on.getMonth()].toUpperCase():b.on.getDate()}</span>
+      <div class="nm">${esc(b.l.name)}<i${b.late?' class="warn"':''}>${
+        b.late?'Past its date and not ticked off':b.in===0?'Today':b.in===1?'Tomorrow':'In '+b.in+' days'}${
+        b.annual?' · annual':isForecast(b.l)?' · the minimum':''}</i></div>
+      <span class="v">${money(b.amount,b.amount%1!==0)}</span></div>`;
   });
-  annualLines().forEach(l=>{
-    const due=new Date(now.getFullYear(),(l.month|0)-1,l.day||1);
-    if(due<new Date(now.getFullYear(),now.getMonth(),dayNow))due.setFullYear(due.getFullYear()+1);
-    const dd=Math.round((due-new Date(now.getFullYear(),now.getMonth(),dayNow))/86400000);
-    if(dd<=7)soon.push({l:l,in:dd,annual:true});
-  });
-  soon.sort((a,b)=>a.in-b.in);
 
-  const todays=entriesOn(ds),spend=spendThisMonth(),week=trainedThisWeek();
-  const doneDays=week.filter(w=>w.done).length;
-
-  /* Needs-you-today is generated, never typed. If nothing qualifies the
-     section isn't rendered at all — empty states are clutter. */
+  /* Generated, never typed, and only things with a date on them. Anything that
+     would sit here every day is a nag, and a nag is why a page gets skipped. */
   const alerts=[];
-  const overdue=lines.filter(l=>!isPaid(l,ym,dayNow)&&l.day<dayNow);
-  if(overdue.length)alerts.push({t:overdue.length+' bill'+(overdue.length>1?'s':'')+' past its date and not ticked',
-    s:overdue.map(l=>l.name).join(', '),warn:true});
-  if(net<0)alerts.push({t:'You are '+money(-net)+' short this month',
-    s:'Outgoings '+money(outgoings())+' against '+money(+D.settings.wage||0)+' in'});
   D.fixes.filter(f=>!f.done&&f.due).forEach(f=>{
-    if(daysBetween(today(),f.due)<=14)alerts.push({t:f.name,s:'Car · due '+f.due+(f.cost?' · '+money(f.cost):''),warn:true});
+    if(daysBetween(ds,f.due)<=14)alerts.push({t:f.name,s:'Car · due '+f.due+(f.cost?' · '+money(f.cost):''),warn:true});
   });
   D.debts.forEach(d=>{
     const c=debtCalc(d);
@@ -1354,73 +1403,13 @@ function renderHome(){
       s:'Carried forward '+c.cycles+' payments since '+c.balanceFrom+' — now reads '+money(c.settle),
       warn:c.cycles>=4});
   });
-  if(D.debts.length&&debtsRated()<D.debts.length)
-    alerts.push({t:(D.debts.length-debtsRated())+' debts have no interest rate',
-      s:'Balances show payments left, not what it costs to clear them'});
-  if(!todays.length)alerts.push({t:'Nothing written down today',s:'Spends, notes, anything — the page above'});
-
-  const pin=D.targets.find(t=>t.pinned)||D.targets[0];
-
-  let h=`<div class="top"><h1>${DAYS[now.getDay()]}</h1>
-    <div class="meta">${dayNow} ${MONS[now.getMonth()].toUpperCase()}</div></div>
-  <div class="cap">
-    <textarea id="capin" rows="1" placeholder="Write it down…" oninput="onDraft(this.value,this)"
-      onkeydown="if(event.key==='Enter'&&(event.metaKey||event.ctrlKey))addEntry()"></textarea>
-    <div class="caprow">
-      <div class="hint">Put <b>£</b> in the line and it files as a spend. Everything else keeps as a note.</div>
-      <button class="add" id="capadd" onclick="addEntry()" ${DRAFT.trim()?'':'disabled'}>ADD</button>
-    </div>
-  </div>
-
-  <div class="hero">
-    <div class="v${net<0?' neg':''}">${money(net)}</div>
-    <div class="u">NET THIS MONTH · <b>${money(+D.settings.wage||0)}</b> IN · <b>${money(outgoings())}</b> OUT</div>
-  </div>
-  <div class="strip">
-    <div><div class="n">${money(paidSum)}</div><div class="l">PAID · ${paidLines.length}/${lines.length}</div></div>
-    <div><div class="n">${money(monthlyTotal()-paidSum)}</div><div class="l">STILL TO GO</div></div>
-    <div><div class="n">${money(debtSettle())}</div><div class="l">DEBT LEFT</div></div>
-  </div>`;
-
   if(alerts.length){
-    h+=`<div class="lab">Needs you today</div>`;
+    h+=`<div class="lab">Needs you</div>`;
     alerts.forEach(a=>{h+=`<div class="row"><span class="dot${a.warn?' due':''}"></span>
       <div class="nm">${esc(a.t)}<i${a.warn?' class="warn"':''}>${esc(a.s)}</i></div></div>`;});
   }
 
-  if(todays.length){
-    h+=`<div class="lab">Today's page<span class="r">${todays.length} ${todays.length>1?'ENTRIES':'ENTRY'}</span></div>`;
-    todays.forEach(e=>{
-      const tm=new Date(e.ts);
-      h+=`<div class="ent"><span class="tm">${String(tm.getHours()).padStart(2,'0')}:${String(tm.getMinutes()).padStart(2,'0')}</span>
-        <span class="tx">${esc(e.text)}</span>
-        ${e.amount!=null?`<span class="am">${money(e.amount,e.amount%1!==0)}</span>`:''}
-        <button class="rm" onclick="delEntry('${e.id}')" aria-label="Delete entry">✕</button></div>`;
-    });
-    if(spend>0)h+=`<div class="row"><div class="nm">Tracked this month</div>
-      <span class="v">${money(spend,spend%1!==0)}</span></div>`;
-  }
-
-  if(D.exercises.length&&D.logs.length){
-    h+=`<div class="lab">This week<span class="r">${doneDays} OF 6</span></div>
-      <div class="row tap" onclick="go('health')"><div class="nm" style="display:flex;gap:5px">${
-      week.map(w=>`<span style="flex:1;height:22px;border-radius:5px;display:flex;align-items:center;
-        justify-content:center;font-size:9px;font-weight:800;
-        background:${w.done?'var(--ink)':'var(--hl)'};color:${w.done?'var(--bg)':'var(--dim)'};
-        border:1px solid ${w.done?'var(--ink)':'var(--line)'}">${DOW[week.indexOf(w)]}</span>`).join('')
-      }</div></div>`;
-  }
-
-  if(soon.length){
-    h+=`<div class="lab">Next seven days<span class="r">${money(sum(soon,s=>billAmount(s.l)))}</span></div>`;
-    soon.forEach(s=>{
-      h+=`<div class="row"><span class="d">${s.annual?MONS[(s.l.month|0)-1].toUpperCase():s.l.day}</span>
-        <div class="nm">${esc(s.l.name)}<i>${s.in===0?'Today':s.in===1?'Tomorrow':'In '+s.in+' days'}${
-          s.annual?' · annual':isForecast(s.l)?' · this month\'s minimum':''}</i></div>
-        <span class="v">${money(billAmount(s.l))}</span></div>`;
-    });
-  }
-
+  const pin=D.targets.find(t=>t.pinned);
   if(pin){
     const p=goalProgress(pin);
     h+=`<div class="lab">Pinned</div>
@@ -1431,6 +1420,26 @@ function renderHome(){
           <span class="bar"><i style="width:${pct(p.pct)}"></i></span></div>
       </button>`;
   }
+
+  const todays=entriesOn(ds),spend=spendThisMonth();
+  h+=`<div class="lab">Write it down<span class="r">${todays.length?todays.length+' TODAY':''}</span></div>
+  <div class="cap">
+    <textarea id="capin" rows="1" placeholder="A note, or a spend like £12 lunch" oninput="onDraft(this.value,this)"
+      onkeydown="if(event.key==='Enter'&&(event.metaKey||event.ctrlKey))addEntry()"></textarea>
+    <div class="caprow">
+      <div class="hint">Put <b>£</b> in the line and it files as a spend. Everything else keeps as a note.</div>
+      <button class="add" id="capadd" onclick="addEntry()" ${DRAFT.trim()?'':'disabled'}>ADD</button>
+    </div>
+  </div>`;
+  todays.forEach(e=>{
+    const tm=new Date(e.ts);
+    h+=`<div class="ent"><span class="tm">${String(tm.getHours()).padStart(2,'0')}:${String(tm.getMinutes()).padStart(2,'0')}</span>
+      <span class="tx">${esc(e.text)}</span>
+      ${e.amount!=null?`<span class="am">${money(e.amount,e.amount%1!==0)}</span>`:''}
+      <button class="rm" onclick="delEntry('${e.id}')" aria-label="Delete entry">✕</button></div>`;
+  });
+  if(todays.length&&spend>0)h+=`<div class="row"><div class="nm">Tracked this month</div>
+    <span class="v">${money(spend,spend%1!==0)}</span></div>`;
   return h+`<div class="spacer"></div>`;
 }
 
@@ -1442,7 +1451,7 @@ function renderHome(){
 function renderMoney(){
   const now=new Date(),ym=ymOf(today()),dayNow=now.getDate();
   const dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
-  const rows=rangeRows(1,dim),unpaid=rows.filter(r=>!r.paid);
+  const rows=rangeRows(1,31),unpaid=rows.filter(r=>!r.paid);
   const left=sum(unpaid,r=>r.amount);
   const overdue=unpaid.filter(r=>r.due);
   const month=rows;
@@ -1763,6 +1772,12 @@ function renderSettings(){
     h+=`<div class="sr"><div class="l"><div class="t" style="color:var(--mut)">Nothing to put back</div>
       <div class="d">A copy is kept automatically before anything replaces what is here.</div></div></div>`;
   }
+  const k=keptCopy();
+  if(k)h+=`<button class="sr" onclick="loadKept()">
+      <div class="l"><div class="t">Copy from before the update</div>
+        <div class="d">Kept ${niceDay(ymd(new Date(k.at)))}, when this version first opened — ${esc(countLine(countsOf(k.data)))}.
+          Shows you what would change first.</div></div>
+      <span class="arrow">›</span></button>`;
   h+=`<button class="sr" onclick="resetAll()">
       <div class="l"><div class="t" style="color:var(--crit)">Erase everything</div>
         <div class="d">Clears this device. A copy is kept first.</div></div></button>
@@ -1780,11 +1795,11 @@ function renderSettings(){
     <button class="cyc" onclick="cycleRound()">${(+s2.roundTo||0)?'£'+(+s2.roundTo):'OFF'}</button></div>
 
   <div class="lab">Training</div>
-  <div class="sr"><div class="l"><div class="t">Working weight</div>
-    <div class="d">The sheet's third column, as a share of each lift's one-rep max.</div></div>
+  <div class="sr"><div class="l"><div class="t">Starting weight</div>
+    <div class="d">For a lift you have never logged, as a share of its one-rep max.</div></div>
     <button class="cyc" onclick="multSheet()">${pctLabel()}</button></div>
   ${num('wkMins','Workout length','Minutes the timer counts down from')}
-  ${num('repGoal','Rep goal','Reps a set aims for')}
+  ${num('repGoal','Rep goal','Hit it on every set and the target weight goes up')}
   ${num('rest','Rest','Seconds, for reference')}
 
   <div class="lab">Food</div>
@@ -1900,79 +1915,98 @@ function quickAdd(){
 
 /* ═══════════════════════════════════════════════════════════════
    HEALTH
-   The sheet stays dense on purpose: the more lifts on screen, the faster the
-   eye finds the one it wants mid-set. Three pages behind one tab — the sheet,
-   the calendar, the food — and a bar of controls that stays put while you
-   scroll, because you use it between sets rather than at the end.
+   Three pages behind one tab: the gym, the sessions, the food. On the first the
+   list only finds a lift; weight, reps, history and the clock sit in a panel at
+   the bottom, because that is where a thumb is between sets. Sessions reuses the
+   same panel, so putting an old set right is the same as logging a new one.
    ═══════════════════════════════════════════════════════════════ */
-let HSUB='gym', SW={run:false,base:0,t0:0}, TICK=null, SWTICK=null;
+let HSUB='gym', TICK=null, SW={run:false,t0:0};
+/* SEL is the lift in the panel, SDAY the day open on Sessions, ADDTO a past day
+   the Gym list is being used to fill in. Nothing here is stored. */
+let SEL=null, SLIM=false, SHUT=true, MORE=false, OTHER=false, SAY='', SAYK='', EDI=null, GONE=null,
+    HOLD=0, SDAY=null, ADDTO=null, ASK=false, SEEK=false, QUIET=0, ANCHOR=0;
+const WTS={};
+const $id=i=>document.getElementById(i);
+const onDay=()=>HSUB==='cal'&&SDAY;
+/* The day a set lands on: the one being looked at, or today. */
+const recDay=()=>onDay()||ADDTO||today();
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+const niceDay=ds=>{const d=new Date(ds+'T00:00');
+  return DAYS[d.getDay()].slice(0,3)+' '+d.getDate()+' '+MONS[d.getMonth()];};
+function tell(t,k){SAY=t;SAYK=k||'';}
+function calmPanel(){MORE=OTHER=false;EDI=null;GONE=null;tell('');}
 
 function renderHealth(){
+  const at=ADDTO?'cal':HSUB;
   const nav=`<div class="hnav">${
-    [['gym','Gym'],['cal','Calendar'],['food','Food']].map(([k,n])=>
-      `<button class="${HSUB===k?'on':''}" onclick="setSub('${k}')">${n}</button>`).join('')}</div>`;
-  if(HSUB==='cal')return nav+renderHistory();
+    [['gym','Gym'],['cal','Sessions'],['food','Food']].map(([k,n])=>
+      `<button class="${at===k?'on':''}" onclick="setSub('${k}')">${n}</button>`).join('')}</div>`;
+  if(HSUB==='cal')return nav+(SDAY?renderDay():renderSessions());
   if(HSUB==='food')return nav+renderFood();
   return nav+renderGym();
 }
-function setSub(s){HSUB=s;OPEN=null;render();haptic(5);document.getElementById('app').scrollTop=0;}
-
-function renderGym(){
-  const q=Q.trim().toLowerCase();
-  let list=D.exercises.filter(e=>!e.hidden);
-  if(q)list=list.filter(e=>e.name.toLowerCase().includes(q)||(e.bp||'').toLowerCase().includes(q));
-  else if(JUMP)list=list.filter(e=>e.cat===JUMP);
-
-  let h=`<div class="search"><input value="${esc(Q)}" placeholder="Search ${D.exercises.length} lifts…"
-      aria-label="Search exercises" oninput="onSearch(this.value)">
-      ${Q?'<button class="x" onclick="onSearch(\'\')">CLEAR</button>':''}</div>
-  <div class="jump">
-    <button class="${!JUMP&&!q?'on':''}" onclick="setJump('')">ALL</button>
-    ${CATS.map(c=>`<button class="${JUMP===c?'on':''}" onclick="setJump('${c}')">${c}</button>`).join('')}
-  </div>`;
-
-  if(!list.length)return h+`<div class="empty"><h3>Nothing matches</h3>
-    <p>${q?'No lift called “'+esc(Q)+'”.':'Nothing in this group yet.'}</p></div>`;
-
-  /* The one place worth pinching: 102 rows of small figures. Everything else
-     stays put, so the chrome never has to be fought for. */
-  h+=`<div class="pinch" style="zoom:${sheetZoom()}">`;
-
-  const cats=q?[null]:CATS.filter(c=>list.some(e=>e.cat===c));
-  cats.forEach(cat=>{
-    const inCat=cat?list.filter(e=>e.cat===cat):list;
-    if(!inCat.length)return;
-    if(cat){
-      const shut=!!D.settings.collapsed[cat];
-      h+=`<button class="grp${shut?' shut':''}" onclick="toggleCat('${cat}')" aria-expanded="${!shut}">
-        <svg class="gchev" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-        <span class="gname">${cat}</span><span class="gcount">${inCat.length}</span></button>`;
-      if(shut)return;
-    }
-    const bps=(BPS[cat]||[]).filter(b=>inCat.some(e=>e.bp===b));
-    const groups=cat?bps.map(b=>[b,inCat.filter(e=>e.bp===b)]):[['RESULTS',inCat]];
-    groups.forEach(([bp,exs])=>{
-      h+=`<div class="bph"><b>${bp}</b><span class="num">1RM</span>
-        <button class="num pctb" onclick="multSheet()">${pctLabel()}</button>
-        <span class="num">DONE</span></div>`;
-      exs.forEach(e=>{h+=renderRow(e);});
-    });
-  });
-  return h+`</div><div class="wkpad"></div>`;
+function setSub(s){
+  if(s==='cal'&&HSUB!=='cal')CALM=null;
+  HSUB=s;SDAY=ADDTO=null;ASK=SEEK=false;Q='';HOLD=0;calmPanel();
+  render();haptic(5);$id('app').scrollTop=0;ANCHOR=0;
 }
+
+/* ── what a set is worth, and how it reads ────────────────────────
+   Timed lifts keep their seconds in the reps field, cardio included; cardio is
+   only shown in minutes. A weight belongs to each set, not to the session. */
+const isCardio=e=>e.bp==='CARDIO';
+const fmtTime=(e,s)=>isCardio(e)?(s%60?fmtDur(s):s/60+' min'):s+' sec';
+const fmtSet=(e,s)=>isTime(e)?fmtTime(e,s.reps):isBw(e)&&!s.w?String(s.reps):fmtKg(s.w)+' × '+s.reps;
+function fmtSets(e,a){
+  if(isTime(e))return isCardio(e)?a.map(s=>fmtTime(e,s.reps)).join(', '):a.map(s=>s.reps).join(', ')+' sec';
+  if(a.some(s=>s.w!==a[0].w))return a.map(s=>fmtSet(e,s)).join(', ');
+  return (isBw(e)&&!a[0].w?'':fmtKg(a[0].w)+' kg × ')+a.map(s=>s.reps).join(', ');
+}
+const scoreSet=(e,s)=>isTime(e)?s.reps:isBw(e)?(+s.reps)+(+s.w||0):(+s.w||0)*(1+Math.min(s.reps,15)/30);
+const setsOf=l=>(l.sets||[]).map(s=>({reps:+s.reps||0,w:s.w!=null?+s.w:+l.w||0}));
+const logOn=(id,ds)=>D.logs.find(l=>l.exId===id&&l.date===ds&&(l.sets||[]).length)||null;
+const pastLogs=(e,ds)=>logsFor(e.id).filter(l=>l.date<ds&&(l.sets||[]).length);
+function bestSet(e,butNot){
+  let b=null;
+  logsFor(e.id).forEach(l=>{if(l.date!==butNot)setsOf(l).forEach(s=>{
+    if(!b||scoreSet(e,s)>scoreSet(e,b))b=Object.assign({date:l.date},s);});});
+  return b;
+}
+/* Before a lift has ever been logged, the spreadsheet is the last time. */
+function lastTime(e,ds){
+  const l=pastLogs(e,ds)[0];
+  if(l)return {date:l.date,sets:setsOf(l)};
+  if(e.w!=null&&!isTime(e))
+    return {sheet:true,sets:(e.reps&&e.reps.length?e.reps:[+D.settings.repGoal||12]).map(r=>({reps:+r,w:+e.w}))};
+  return null;
+}
+/* Hit the rep goal on every set last time and the weight steps up; otherwise it
+   holds. With nothing to go on it is a share of the one-rep max. */
+function targetOf(e,last){
+  const goal=+D.settings.repGoal||12;
+  if(!last){const w=isTime(e)||isBw(e)?null:workWeight(e);return w!=null?{w:w,reps:goal,pct:true}:null;}
+  const r=last.sets.map(s=>s.reps),w=last.sets[0].w,top=Math.max.apply(null,r);
+  if(isCardio(e))return {w:0,reps:top};
+  if(isTime(e))return {w:0,reps:top+(r.every(v=>v===r[0])?15:0)};
+  if(isBw(e))return {w:w,reps:top+1};
+  const up=r.length>1&&r.every(v=>v>=goal);
+  return {w:up?stepUp(w,e):w,reps:goal,up:up};
+}
+/* The heavier of the figure typed in and the one your sets imply. Worked out
+   each time rather than written back, so a mistyped set cannot leave a false
+   one-rep max behind after it is corrected. */
+const oneRepMax=e=>Math.max(+e.rec||0,estMax(e))||null;
 const workMult=()=>{const m=+D.settings.mult;return m>0&&m<=2?m:0.65;};
 const pctLabel=()=>Math.round(workMult()*100)+'%';
-/* The working weight the sheet prescribes: a percentage of the one-rep max,
-   rounded to something the gym actually has on the rack. */
 function workWeight(e){
-  if(e.rec==null)return null;
-  const w=(+e.rec||0)*workMult();
+  const m=oneRepMax(e);if(!m)return null;
+  const w=m*workMult();
   return w>0?plate(w,e):null;
 }
 function multSheet(){
   form({
-    title:'Working weight',
-    sub:'Every lift’s working column is this share of its one-rep max. Change it here and the whole sheet moves.',
+    title:'Starting weight',
+    sub:'A lift you have never logged starts at this share of its one-rep max. After that it goes by what you did last time.',
     value:{pct:Math.round(workMult()*1000)/10},
     fields:[{k:'pct',label:'Percentage of 1RM',type:'number',step:'0.5',
              note:'Your sheet used <b>65%</b>. Anything from 1 to 100.'}],
@@ -1980,262 +2014,266 @@ function multSheet(){
   });
 }
 
-function renderRow(e){
-  const open=OPEN===e.id;
-  const last=lastSession(e,true);
-  const target=workWeight(e);
-  const done=last&&(last.sets||[]).length
-    ? last.sets.map(s=>s.reps).join(',')
-    : (e.reps?e.reps.join(','):null);
-  const fresh=last&&last.date===today();
-  return `<div class="r${open?' open':''}">
-    <button class="r-main" onclick="toggleEx('${e.id}')" aria-expanded="${open}">
-      <span class="r-nm">${esc(e.name)}</span>
-      <span class="r-n ${e.rec!=null?'':'none'}">${e.rec!=null?fmtKg(e.rec):'—'}</span>
-      <span class="r-n kg ${target!=null?'':'none'}">${target!=null?fmtKg(target):'—'}</span>
-      <span class="r-n ${done?(fresh?'nx':''):'none'}">${done||'—'}</span>
-    </button>${open?renderLogger(e):''}</div>`;
+/* ── the list. Its only job is finding a lift. ────────────────────── */
+function renderGym(){
+  return `<div class="find">${SEEK
+    ?`<input value="${esc(Q)}" type="search" id="seek" placeholder="Find a lift" aria-label="Find a lift"
+        autocomplete="off" oninput="onSearch(this.value)"><button onclick="closeSeek()">Close</button>`
+    :`<button onclick="openSeek()">Search</button>${[''].concat(CATS).map(c=>
+        `<button class="${JUMP===c?'on':''}" aria-pressed="${JUMP===c}" onclick="setJump('${c}')">${
+          c?c[0]+c.slice(1).toLowerCase():'All'}</button>`).join('')}`}</div>
+  <div class="pinch" id="glist" style="zoom:${listZoom()}">${liftList()}</div>`;
 }
-function toggleEx(id){
-  OPEN=OPEN===id?null:id;haptic(5);render();
-  if(OPEN){const el=document.querySelector('.r.open');
-    if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'});}
-}
-
-/* A draft is the set list you are part way through. It becomes a log the
-   moment a set has reps in it, so nothing needs committing by hand. */
-function draftFor(e){
-  if(DRAFTS[e.id])return DRAFTS[e.id];
-  const t=todayLog(e.id);
-  if(t)return DRAFTS[e.id]={w:t.w,sets:(t.sets||[]).map(s=>({reps:s.reps,w:s.w}))};
-  const target=workWeight(e);
-  return DRAFTS[e.id]={w:target!=null?target:(e.w!=null?e.w:0),sets:[{reps:'',w:null}]};
-}
-function renderLogger(e){
-  const dr=draftFor(e),time=isTime(e);
-  const last=lastSession(e,false),est=estMax(e),best=bestEffort(e);
-  const target=workWeight(e);
-  const hist=logsFor(e.id).slice(0,5);
-  const lastW=last?(last.sets&&last.sets[0]&&last.sets[0].w!=null?last.sets[0].w:last.w):null;
-
-  let h=`<div class="log">
-    <div class="lglab">Weight</div>
-    <div class="lgw">
-      <button class="stp" onclick="stepW('${e.id}',-1)" aria-label="Less">−</button>
-      <input class="wnum" type="number" inputmode="decimal" value="${dr.w||0}"
-        aria-label="Weight" onchange="setW('${e.id}',this.value)">
-      <button class="stp" onclick="stepW('${e.id}',1)" aria-label="More">+</button>
-      <span class="wu">${time?'SEC':isBw(e)?'+KG':'KG'}</span>
-      ${lastW!=null&&Math.abs(lastW-(+dr.w||0))>0.01
-        ?`<button class="wchip" onclick="setW('${e.id}',${lastW})">last ${fmtKg(lastW)}</button>`:''}
-      ${target!=null&&Math.abs(target-(+dr.w||0))>0.01
-        ?`<button class="wchip" onclick="setW('${e.id}',${target})">${pctLabel()} ${fmtKg(target)}</button>`:''}
-    </div>
-    <div class="lglab">Reps — type one box per set</div>
-    <div class="lgs">`;
-  dr.sets.forEach((s,i)=>{
-    h+=`<input class="setbox${s.reps!==''&&s.reps!=null?' done':''}" type="number" inputmode="numeric"
-      value="${s.reps}" aria-label="Set ${i+1}"
-      onchange="setRep('${e.id}',${i},this.value)">`;
-  });
-  h+=`<button class="setadd" onclick="addSet('${e.id}')" aria-label="Another set">+</button></div>
-    <div class="lgm">${
-      [est?`est <b>${fmtKg(est)}kg</b>`:'',
-       e.rec!=null?`1RM <b>${fmtKg(e.rec)}</b>`:'',
-       best?`best <b>${fmtKg(best.w)}×${best.reps}</b>`:'',
-       last?`last ${relDate(last.date)}`:''].filter(Boolean).join(' · ')}</div>
-    <input class="lgn" value="${esc(e.note||'')}" placeholder="Notes"
-      onchange="setNote('${e.id}',this.value)">`;
-  if(hist.length){
-    h+=`<div class="lgh">`;
-    hist.forEach(l=>{
-      h+=`<div class="lgr"><span class="d">${relDate(l.date)}</span>
-        <span class="s">${(l.sets||[]).map(s=>s.reps).join(', ')}</span>
-        <span class="w">${l.w!=null?fmtKg(l.w)+'kg':''}</span>
-        <button class="x" onclick="delLog('${l.id}')" aria-label="Delete">✕</button></div>`;
+function liftList(){
+  const q=Q.trim().toLowerCase(),ds=recDay(),done={};
+  D.logs.forEach(l=>{if(l.date===ds&&(l.sets||[]).length)done[l.exId]=l.sets.length;});
+  const hit=D.exercises.filter(e=>q
+    ?(e.name+' '+(e.bp||'')+' '+(e.cat||'')).toLowerCase().includes(q)      // hidden ones can still be found
+    :!e.hidden&&(!JUMP||e.cat===JUMP));
+  if(!hit.length)return `<div class="empty"><h3>No lift by that name</h3></div>
+    <div class="sadd"><button onclick="editExercise(null,Q.trim())">Add it as a new lift</button></div>`;
+  let h='';
+  CATS.forEach(c=>{
+    const inCat=hit.filter(e=>e.cat===c);
+    const bps=(BPS[c]||[]).concat(inCat.map(e=>e.bp).filter((b,i,a)=>!(BPS[c]||[]).includes(b)&&a.indexOf(b)===i));
+    bps.forEach(bp=>{
+      const exs=inCat.filter(e=>e.bp===bp);if(!exs.length)return;
+      h+=`<h2 class="part">${esc(String(bp||c)[0]+String(bp||c).slice(1).toLowerCase())}</h2>`;
+      exs.forEach(e=>{
+        h+=`<button class="lf${e.id===SEL?' sel':''}" onclick="pickLift('${e.id}')" aria-pressed="${e.id===SEL}">
+          <span>${esc(e.name)}</span>${done[e.id]?`<small>${plural(done[e.id],'set')} ✓</small>`
+            :e.hidden?'<small>hidden</small>':''}</button>`;
+      });
     });
-    h+=`</div>`;
-  }
-  return h+`<div class="lgacts">
-    <button onclick="editExercise('${e.id}')">EDIT LIFT</button>
-    <button onclick="toggleEx('${e.id}')">CLOSE</button></div></div>`;
+  });
+  return h;
+}
+/* Typing only redraws the list, or the keyboard would close on every letter. */
+function onSearch(v){Q=v;$id('glist').innerHTML=liftList();$id('app').scrollTop=0;ANCHOR=0;}
+function openSeek(){SEEK=true;render();const i=$id('seek');if(i)i.focus();}
+function closeSeek(){SEEK=false;Q='';render();reveal();}
+function setJump(c){JUMP=c;render();haptic(4);$id('app').scrollTop=0;ANCHOR=0;}
+function pickLift(id){
+  SEL=id;SLIM=SHUT=false;HOLD=0;calmPanel();haptic(5);render();reveal();
+}
+/* Bring the chosen lift into the part of the list the panel leaves showing. */
+function reveal(){
+  const r=document.querySelector('#app .lf.sel');
+  if(r)r.scrollIntoView({block:'nearest'});
+  QUIET=Date.now()+400;ANCHOR=$id('app').scrollTop;
 }
 
-function stepW(id,dir){
-  const e=exById(id),dr=draftFor(e),i=incOf(e)||1;
-  dr.w=Math.max(0,Math.round(((+dr.w||0)+dir*i)/i)*i);
-  haptic(4);syncAndSave(e,dr);
+/* ── the panel. Everything about the chosen lift, under your thumb. ── */
+function curWeight(e){
+  const ds=recDay(),l=logOn(e.id,ds),k=ds+':'+e.id;
+  if(EDI!=null&&l&&l.sets[EDI])return setsOf(l)[EDI].w;
+  if(k in WTS)return WTS[k];
+  if(l){const a=setsOf(l);return a[a.length-1].w;}
+  const last=lastTime(e,ds);
+  if(last)return last.sets[0].w;
+  return isBw(e)?0:workWeight(e)||0;
 }
-function setW(id,v){
-  const e=exById(id),dr=draftFor(e);
-  dr.w=Math.max(0,parseFloat(v)||0);syncAndSave(e,dr);
+function putWeight(e,w){
+  const ds=recDay(),l=logOn(e.id,ds);
+  if(EDI!=null&&l&&l.sets[EDI]){l.sets[EDI].w=w;l.w=l.sets[l.sets.length-1].w;save();}
+  else WTS[ds+':'+e.id]=w;
 }
-/* Typing reps is the whole interaction: it logs the set, keeps an empty box
-   ready for the next one, and clears the box to remove it again. */
-function setRep(id,i,v){
-  const e=exById(id),dr=draftFor(e);
-  const n=v===''?'':Math.max(0,parseInt(v)||0);
-  if(n===''||n===0){
-    dr.sets.splice(i,1);
-    if(!dr.sets.length)dr.sets.push({reps:'',w:null});
-  }else{
-    dr.sets[i].reps=n;
-    if(dr.sets.every(s=>s.reps!==''&&s.reps!=null))dr.sets.push({reps:'',w:null});
-    if(!D.workout)startWorkout(true);
-    swReset(true);                        // the stopwatch doubles as the rest clock
-    haptic([10,30,10]);
+const wide=v=>Math.max(1.4,String(v).length+.2)+'ch';
+function panelHtml(e){
+  const ds=recDay(),l=logOn(e.id,ds),a=l?setsOf(l):[],n=a.length;
+  if(EDI!=null&&!a[EDI])EDI=null;
+  if(SLIM&&!onDay())return `<button class="ptop slim" onclick="openPanel()"><b>${esc(e.name)}</b>
+    <small>${n?plural(n,'set'):''}</small><small>Open ⌃</small></button>`;
+  const timed=isTime(e),cardio=isCardio(e),last=lastTime(e,ds),t=targetOf(e,last),best=bestSet(e,ds),max=oneRepMax(e);
+  const goal=EDI!=null?a[EDI].reps:t?t.reps:timed?(cardio?1200:30):+D.settings.repGoal||12;
+  const pad=cardio?[5,10,15,20,25,30,35,40,45,50,60,75,90].map(m=>m*60)
+    :timed?[15,20,30,40,45,50,60,75,90,105,120,150,180]:[4,5,6,7,8,9,10,11,12,13,14,15,16];
+  const unit=cardio?'minutes':timed?'seconds':'reps',w=fmtKg(curWeight(e));
+  const ago=last&&last.date?(ds===today()?relDate(last.date):niceDay(last.date)):'';
+
+  const facts=[];
+  if(last)facts.push(`<button onclick="useWeight(${last.sets[0].w})"><i>${last.sheet?'Your old sheet':'Last, '+ago.toLowerCase()}</i>${fmtSets(e,last.sets)}</button>`);
+  if(best)facts.push(`<div><i>Best</i>${fmtSet(e,best)}</div>`);
+  else if(max&&!timed&&!isBw(e))facts.push(`<div><i>1RM</i>${Math.round(max)} kg</div>`);
+  if(t)facts.push(`<button onclick="useWeight(${t.w})"><i>Target${t.pct?', '+pctLabel():''}</i>${fmtSet(e,t)}${t.up?' ↑':''}</button>`);
+  if(!facts.length)facts.push(`<div><i>First time</i>${timed||isBw(e)?'This becomes the one to beat':'Set a weight and it is remembered'}</div>`);
+
+  let h=`<div class="ptop"><b>${esc(e.name)}</b><small>Set ${EDI!=null?EDI+1:n+1}</small>
+    <button class="lnk" onclick="toggleMore()" aria-expanded="${MORE}">History ${MORE?'⌄':'⌃'}</button>
+    ${onDay()?'<button class="lnk" onclick="shutPanel()">Close</button>':''}</div>
+  <div class="facts">${facts.join('')}</div>`;
+  if(MORE){
+    const past=pastLogs(e,ds).slice(0,6);
+    h+=`<div class="phist">${past.map(p=>`<div><span>${niceDay(p.date)}</span><b>${fmtSets(e,setsOf(p))}</b></div>`).join('')
+        ||'<div><span class="w">No earlier sessions logged</span></div>'}
+      ${max&&!timed&&!isBw(e)?`<div><span>1RM</span><b>${Math.round(max)} kg, ${pctLabel()} is ${fmtKg(workWeight(e))} kg</b></div>`:''}
+      <div class="pnote"><input id="pnote" value="${esc(e.note||'')}" placeholder="Note for this lift" aria-label="Note for this lift"
+        onchange="setNote('${e.id}',this.value)"><button onclick="editExercise('${e.id}')">Edit lift</button></div></div>`;
   }
-  syncAndSave(e,dr);
+  if(!timed)h+=`<div class="wt"><button onclick="stepWeight(-1)" aria-label="Less weight">−</button>
+      <label><input id="wnum" type="number" inputmode="decimal" step="any" min="0" aria-label="Weight in kilograms"
+        value="${w}" style="width:${wide(w)}" oninput="typeWeight(this)">${isBw(e)?'kg added':'kg'}</label>
+      <button onclick="stepWeight(1)" aria-label="More weight">+</button></div>`;
+  else if(ds===today()&&EDI==null)h+=`<div class="wt"><button class="hold${HOLD?' on':''}" onclick="holdTimer()" id="hold-t">${
+      HOLD?'Stop '+fmtDur((Date.now()-HOLD)/1000):'Time it'}</button></div>`;
+  if(n)h+=`<div class="psets">${a.map((s,i)=>`<button class="${i===EDI?'ed':''}" aria-pressed="${i===EDI}"
+      aria-label="Change set ${i+1}, ${fmtSet(e,s)}" onclick="editSet(${i})">${fmtSet(e,s)}</button>`).join('')}</div>`;
+  h+=EDI!=null
+    ?`<div class="say"><span>Changing set ${EDI+1}</span><button onclick="dropSet()">Remove it</button>
+        <button onclick="editSet(${EDI})">Done</button></div>`
+    :`<div class="say ${SAYK}" role="status"><span>${SAY||'Tap the '+unit+' you did'}</span>${
+        GONE?'<button onclick="undoSet()">Undo</button>':''}</div>`;
+  h+=OTHER
+    ?`<form class="oth" onsubmit="typedReps(event)"><input id="oth" type="number" inputmode="numeric" min="1" max="999"
+        aria-label="${unit}" placeholder="${unit[0].toUpperCase()+unit.slice(1)}"><button class="go">${EDI!=null?'Save':'Log'}</button>
+        <button type="button" onclick="toggleOther()">Back</button></form>`
+    :`<div class="pad">${pad.map(r=>`<button class="${r===goal?'t':''}" onclick="logSet(${r})">${cardio?r/60:r}</button>`).join('')}
+        <button onclick="toggleOther()" aria-label="Type another number">…</button></div>`;
+  return h;
 }
-function addSet(id){
-  const dr=draftFor(exById(id));
-  dr.sets.push({reps:'',w:null});haptic(4);render();
+function openPanel(){SLIM=false;haptic(4);paintDock();reveal();}
+function shutPanel(){SHUT=true;calmPanel();render();}
+function toggleMore(){MORE=!MORE;haptic(4);paintDock();reveal();}
+function toggleOther(){OTHER=!OTHER;tell('');paintDock();const o=$id('oth');if(o)o.focus();}
+function useWeight(w){const e=exById(SEL);if(isTime(e))return;putWeight(e,w);haptic(4);render();}
+function stepWeight(dir){
+  const e=exById(SEL),s=incOf(e),w=curWeight(e);
+  putWeight(e,Math.max(0,Math.round((dir>0?Math.floor(w/s+1e-6)+1:Math.ceil(w/s-1e-6)-1)*s*100)/100));
+  tell('');haptic(4);render();
 }
-/* One place where a draft turns into stored history, so a set can never be
-   half saved and the working weight always follows what was actually lifted. */
-function syncAndSave(e,dr){
-  const done=dr.sets.filter(s=>s.reps!==''&&s.reps!=null&&s.reps>0);
-  const existing=todayLog(e.id);
-  if(!done.length){
-    if(existing)D.logs.splice(D.logs.indexOf(existing),1);
-  }else{
-    const sets=done.map(s=>({reps:+s.reps,w:s.w!=null?s.w:dr.w}));
-    if(existing){existing.sets=sets;existing.w=dr.w;existing.ts=Date.now();}
-    else D.logs.push({id:uid('g'),exId:e.id,date:today(),ts:Date.now(),w:dr.w,sets:sets});
-    e.w=dr.w;
-    const m=estMax(e);if(m&&(e.rec==null||m>e.rec))e.rec=Math.round(m*10)/10;
-  }
-  save();render();
+/* Saves as you type and redraws nothing: a redraw here would swallow the tap on
+   the reps that follows. */
+function typeWeight(i){
+  const e=exById(SEL),v=Math.max(0,parseFloat(i.value)||0);
+  i.style.width=wide(i.value);
+  if(EDI!=null&&!v&&!isBw(e))return;
+  putWeight(e,v);
+  const chip=document.querySelector('#wk .psets .ed'),l=logOn(e.id,recDay());
+  if(chip&&l)chip.textContent=fmtSet(e,setsOf(l)[EDI]);
 }
 function setNote(id,v){const e=exById(id);
   if(v.trim())e.note=v.trim();else delete e.note;save();}
-function delLog(lid){
-  const i=D.logs.findIndex(l=>l.id===lid);if(i<0)return;
-  const snap=D.logs[i];D.logs.splice(i,1);delete DRAFTS[snap.exId];save();render();
-  toast('Deleted',()=>{D.logs.splice(Math.min(i,D.logs.length),0,snap);delete DRAFTS[snap.exId];save();render();});
-}
-function staleDays(exs){
-  let best=null;
-  exs.forEach(e=>{const l=lastSession(e,true);
-    if(l){const d=daysBetween(l.date,today());if(best==null||d<best)best=d;}});
-  return best;
-}
-function setJump(c){JUMP=c;Q='';render();haptic(4);}
-function onSearch(v){Q=v;if(v)JUMP='';render();}
-function toggleCat(c){D.settings.collapsed[c]=!D.settings.collapsed[c];save();haptic(5);render();}
 
-/* ── the bar you actually use between sets ────────────────────────
-   A countdown you set before you start, a stopwatch for anything you want to
-   time on the spot, and between them a running count of what has been done —
-   so the question "have I done enough legs today" has an answer on screen. */
-function todayTally(){
-  const byCat={};
-  D.logs.filter(l=>l.date===today()).forEach(l=>{
-    const e=exById(l.exId);if(!e)return;
-    const c=byCat[e.cat]=byCat[e.cat]||{lifts:0,sets:0};
-    c.lifts++;c.sets+=(l.sets||[]).length;
-  });
-  return byCat;
+/* One tap is one set. It is written the moment it is tapped, to whichever day is
+   open, and the first one of the day starts the clock. */
+function logSet(r){
+  const e=exById(SEL),ds=recDay(),w=isTime(e)?0:curWeight(e);
+  if(!isTime(e)&&!isBw(e)&&!w){tell('Set the weight first','bad');paintDock();return;}
+  let l=logOn(e.id,ds);
+  OTHER=false;GONE=null;
+  if(EDI!=null&&l&&l.sets[EDI]){
+    l.sets[EDI]={reps:r,w:w};l.w=l.sets[l.sets.length-1].w;
+    EDI=null;tell('Set changed','good');save();haptic(8);render();return;
+  }
+  const s={reps:r,w:w},was=bestSet(e),beat=was&&scoreSet(e,s)>scoreSet(e,was);
+  if(!l){
+    l={id:uid('g'),exId:e.id,date:ds,ts:new Date(ds+'T12:00').getTime()+D.logs.filter(x=>x.date===ds).length,w:w,sets:[]};
+    D.logs.push(l);
+  }
+  l.sets.push(s);l.w=w;
+  if(ds===today()){l.ts=Date.now();if(needsSession())startWorkout(true);if(D.workout)SW={run:true,t0:Date.now()};}
+  tell(beat?'New best':'',beat?'good':'');
+  save();haptic([10,30,10]);render();reveal();
 }
-function paintWorkoutBar(){
-  const el=document.getElementById('wk');
-  if(!el)return;
-  const on=TAB==='health'&&HSUB==='gym';
-  el.classList.toggle('on',on);
-  if(!on){clearInterval(TICK);clearInterval(SWTICK);return;}
+function typedReps(ev){
+  ev.preventDefault();
+  const e=exById(SEL),v=Math.round(parseFloat($id('oth').value)||0);
+  if(v<1||v>999){tell('Enter a number first','bad');paintDock();$id('oth').focus();return;}
+  logSet(isCardio(e)?v*60:v);
+}
+function editSet(i){EDI=EDI===i?null:i;GONE=null;OTHER=false;tell('');haptic(4);render();}
+function dropSet(){
+  const ds=recDay(),l=logOn(SEL,ds);if(!l||EDI==null)return;
+  GONE={ds:ds,id:SEL,at:EDI,s:l.sets.splice(EDI,1)[0],log:l};
+  if(l.sets.length)l.w=l.sets[l.sets.length-1].w;else D.logs.splice(D.logs.indexOf(l),1);
+  EDI=null;tell('Set removed');save();haptic(6);render();
+}
+function undoSet(){
+  const g=GONE;if(!g)return;GONE=null;
+  if(D.logs.indexOf(g.log)<0)D.logs.push(g.log);
+  g.log.sets.splice(g.at,0,g.s);g.log.w=g.log.sets[g.log.sets.length-1].w;
+  tell('');save();haptic(6);render();
+}
+function holdTimer(){
+  if(!HOLD){HOLD=Date.now();haptic(8);paintDock();return;}
+  const s=Math.max(1,Math.round((Date.now()-HOLD)/1000));HOLD=0;logSet(s);
+}
 
-  const w=D.workout,mins=D.settings.wkMins|0||60;
-  const tally=todayTally();
-  const cats=Object.keys(tally);
-  const tick=cats.length
-    ? cats.map(c=>`<span><b>${c.slice(0,4)}</b> ${tally[c].lifts}·${tally[c].sets}</span>`).join('')
-    : '';
-
-  el.innerHTML=`
-    <div class="wkrow">
-      <button class="wkgo${w&&remainMs(w)<0?' over':''}"
-        onclick="${w?'stopWorkout()':'startWorkout()'}">
-        <span id="wk-t">${w?clockText(remainMs(w)):'START'}</span></button>
-      <span class="wkm"><input type="number" inputmode="numeric" min="1" max="600" value="${mins}"
-        aria-label="Workout length in minutes" onchange="setWkMins(this.value)"><i>MIN</i></span>
-      <div class="wkC">${tick}</div>
-      <button class="wksw${SW.run?' on':''}" onclick="swToggle()">
-        <span id="sw-t">${fmtDur(swMs()/1000)}</span></button>
-    </div>
-    <div class="wkrow2">
-      <button class="wkx" onclick="cancelWorkout()" ${w?'':'disabled'}>✕&nbsp; CANCEL TIMER</button>
-      <button class="wkx" onclick="swReset()" ${(SW.run||SW.base>0)?'':'disabled'}>↺&nbsp; RESET STOPWATCH</button>
-    </div>`;
-  syncTicks();
+/* ── the dock: the panel, and one thin line of clock ──────────────── */
+function paintDock(){
+  const el=$id('wk');if(!el)return;
+  const health=TAB==='health',gym=health&&HSUB==='gym',e=SEL&&exById(SEL);
+  const panel=e&&(gym||(health&&onDay()&&!SHUT));
+  const clock=gym||(health&&HSUB==='cal'&&D.workout);
+  el.innerHTML=(panel?`<section class="panel" aria-label="Log a set">${panelHtml(e)}</section>`:'')+(clock?clockHtml():'');
+  el.classList.toggle('on',!!(panel||clock));
+  document.documentElement.style.setProperty('--dock',(panel||clock?el.offsetHeight:0)+'px');
+  const c=el.querySelector('.psets');if(c&&EDI==null)c.scrollLeft=9999;
+  clearInterval(TICK);TICK=null;
+  if((clock&&D.workout)||HOLD){tick();TICK=setInterval(tick,500);}
+}
+function clockHtml(){
+  if(ADDTO)return `<div class="clk"><span class="w"><i>Adding to</i>${niceDay(ADDTO)}</span>
+    <button class="go" onclick="openDay(ADDTO)">Done</button></div>`;
+  if(D.workout)return `<div class="clk"><span><i>Left</i><b id="wk-t"></b></span>
+    <button class="rest" onclick="SW={run:true,t0:Date.now()};tick()" aria-label="Restart the rest clock"><i>Rest</i><b id="sw-t"></b></button>
+    <button onclick="stopWorkout()">Finish</button></div>`;
+  return `<div class="clk"><span class="w"><i>Timer</i><input type="number" inputmode="numeric" min="1" max="600"
+      value="${D.settings.wkMins|0||60}" aria-label="Workout length in minutes" onchange="setWkMins(this.value)"><i>min</i></span>
+    <button class="go" onclick="startWorkout()">Start gym</button></div>`;
+}
+function tick(){
+  const w=D.workout,t=$id('wk-t'),r=$id('sw-t'),h=$id('hold-t');
+  if(w&&t){
+    const left=remainMs(w);t.textContent=clockText(left);t.classList.toggle('over',left<0);
+    if(left<=0&&!w.rang){w.rang=true;save();haptic([25,80,25,80,25]);toast('Time — '+w.mins+' minutes done');}
+  }
+  if(r)r.textContent=SW.run?fmtDur(Math.floor((Date.now()-SW.t0)/1000)):'–';
+  if(h&&HOLD)h.textContent='Stop '+fmtDur(Math.floor((Date.now()-HOLD)/1000));
 }
 /* Counts down from the length you set, then counts up past it, so running over
    is visible rather than quietly forgotten. Negative means overrun. */
-function remainMs(w){
-  return (w.mins|0||60)*60000-(Date.now()-w.start);
-}
+function remainMs(w){return (w.mins|0||60)*60000-(Date.now()-w.start);}
 const clockText=ms=>(ms<0?'+':'')+fmtClock(Math.abs(ms));
 function setWkMins(v){D.settings.wkMins=clamp(parseInt(v)||60,1,600);save();}
+/* Logging a lift starts the clock for you, unless today's session is already
+   finished and this is one you forgot to tick. */
+const needsSession=()=>!D.workout&&!sessionsOn(today()).length;
 function startWorkout(quiet){
-  D.workout={start:Date.now(),mins:D.settings.wkMins|0||60};
+  D.workout={start:Date.now(),mins:D.settings.wkMins|0||60};SW={run:false,t0:0};
   save();
-  if(!quiet){haptic([12,30,12]);toast('Started — '+(D.workout.mins)+' minutes');}
-  render();
+  if(quiet)return;
+  render();haptic([12,30,12]);
+  toast('Gym logged for today',()=>{D.workout=null;save();render();});
 }
+/* From Home it is the same press, then straight to the list. */
+function startFromHome(){go('health');startWorkout();}
 function stopWorkout(){
   const w=D.workout;if(!w)return;
-  const ms=Date.now()-w.start;
-  D.sessions.push({id:uid('s'),date:today(),start:w.start,end:Date.now()});
-  D.workout=null;save();render();haptic([14,40,14]);
-  toast('Done — '+fmtMins(ms));
+  const ds=ymd(new Date(w.start)),d=dayOf(ds);
+  D.sessions.push({id:uid('s'),date:ds,start:w.start,end:Date.now()});
+  D.workout=null;SW={run:false,t0:0};save();render();haptic([14,40,14]);
+  toast('Saved — '+(d.logs.length?plural(d.logs.length,'lift')+', '+plural(d.sets,'set')+', ':'')+fmtLen(Math.max(1,Math.round((Date.now()-w.start)/60000))));
 }
-/* Cancel drops the session. Sets already logged are their own records and stay
-   where they are — losing them silently would be its own bug. */
-function cancelWorkout(){
-  if(!D.workout)return;
-  D.workout=null;save();render();haptic(10);
-  toast('Timer cancelled — logged sets kept');
-}
-const swMs=()=>SW.base+(SW.run?Date.now()-SW.t0:0);
-function swToggle(){
-  if(SW.run){SW.base=swMs();SW.run=false;}
-  else{SW.t0=Date.now();SW.run=true;}
-  haptic(6);paintWorkoutBar();
-}
-function swReset(startAgain){
-  SW.base=0;
-  if(startAgain){SW.t0=Date.now();SW.run=true;}
-  else{SW.run=false;haptic(6);}
-  paintWorkoutBar();
-}
-function syncTicks(){
-  clearInterval(TICK);clearInterval(SWTICK);
-  if(D.workout)TICK=setInterval(()=>{
-    const t=document.getElementById('wk-t');
-    if(!t||!D.workout){clearInterval(TICK);return;}
-    const left=remainMs(D.workout);
-    t.textContent=clockText(left);
-    if(left<=0&&!D.workout.rang){
-      D.workout.rang=true;haptic([25,80,25,80,25]);
-      t.parentElement.classList.add('over');
-      toast('Time — '+(D.workout.mins)+' minutes done');
-    }
-  },500);
-  if(SW.run)SWTICK=setInterval(()=>{
-    const t=document.getElementById('sw-t');
-    if(!t){clearInterval(SWTICK);return;}
-    t.textContent=fmtDur(swMs()/1000);
-  },250);
-}
+/* Scrolling on to the next lift tucks the panel away, so most of the screen is
+   list again. */
+$id('app').addEventListener('scroll',()=>{
+  if(TAB!=='health'||HSUB!=='gym'||!SEL||SLIM||HOLD||Date.now()<QUIET)return;
+  const f=document.activeElement;
+  if(Math.abs($id('app').scrollTop-ANCHOR)<70||(f&&f.closest&&f.closest('#wk')&&f.tagName==='INPUT'))return;
+  SLIM=true;QUIET=Date.now()+200;paintDock();
+},{passive:true});
 
-/* Everything that happened on a day, wherever it was recorded. The calendar is
-   only useful if tapping a square tells you what you did — and if you can put
-   something on a square that no other page would ever hold. */
+/* ── sessions ─────────────────────────────────────────────────────
+   Everything that happened on a day, wherever it was recorded. The calendar is
+   only useful if tapping a square tells you what you did — and if you can put it
+   right, or put something on a square that no other page would ever hold. */
 function dayOf(ds){
-  const logs=D.logs.filter(l=>l.date===ds);
+  const logs=D.logs.filter(l=>l.date===ds&&(l.sets||[]).length);
   return {
     ds:ds,
     logs:logs,
-    sets:sum(logs,l=>(l.sets||[]).length),
+    sets:sum(logs,l=>l.sets.length),
     sessions:D.sessions.filter(x=>x.date===ds),
     entries:D.entries.filter(e=>e.date===ds).sort((a,b)=>a.ts-b.ts),
     spends:D.spends.filter(x=>x.date===ds),
@@ -2243,117 +2281,132 @@ function dayOf(ds){
     service:D.service.filter(v=>v.date===ds)
   };
 }
-const dayBusy=d=>d.logs.length+d.entries.length+d.spends.length+d.fuel.length+d.service.length;
+const otherThings=d=>d.entries.length+d.spends.length+d.fuel.length+d.service.length;
+const liveOn=ds=>!!(D.workout&&ymd(new Date(D.workout.start))===ds);
+/* A length typed by hand wins over the clock; neither means it is not known. */
+const sessionMins=x=>x.mins!=null?+x.mins:x.start&&x.end?Math.max(1,Math.round((x.end-x.start)/60000)):0;
+const dayMins=ds=>sum(sessionsOn(ds),sessionMins);
+const fmtLen=m=>m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+' min';
+/* In the order of the list, not the order they were typed. */
+const inOrder=logs=>logs.slice().sort((a,b)=>D.exercises.findIndex(e=>e.id===a.exId)-D.exercises.findIndex(e=>e.id===b.exId));
 
-function renderHistory(){
-  const m=CALM||new Date();
-  const y=m.getFullYear(),mo=m.getMonth();
-  const first=new Date(y,mo,1),pad=(first.getDay()+6)%7;
-  const days=new Date(y,mo+1,0).getDate();
-
-  let cells='',trained=0,busy=0;
-  for(let i=0;i<pad;i++)cells+=`<div class="cd pad"></div>`;
+function renderSessions(){
+  const m=CALM||new Date(),y=m.getFullYear(),mo=m.getMonth();
+  const pad=(new Date(y,mo,1).getDay()+6)%7,days=new Date(y,mo+1,0).getDate();
+  let cells='<div class="cd pad"></div>'.repeat(pad);
+  const went=[];
   for(let d=1;d<=days;d++){
-    const ds=ymd(new Date(y,mo,d)),day=dayOf(ds);
-    const went=day.logs.length>0||day.sessions.length>0;
-    const other=dayBusy(day)-day.logs.length>0;
-    if(went)trained++;
-    if(dayBusy(day))busy++;
-    const isT=ds===today(),fut=new Date(y,mo,d)>new Date();
-    cells+=`<button class="cd${went?' went':''}${isT?' today':''}${fut?' future':''}"
-      onclick="daySheet('${ds}')" aria-label="${ds}">${d}${other?'<i class="mk"></i>':''}</button>`;
+    const ds=ymd(new Date(y,mo,d)),on=trainedOn(ds);
+    if(on)went.unshift(ds);
+    cells+=`<button class="cd${on?' went':''}${ds===today()?' today':''}${ds>today()?' future':''}"
+      onclick="openDay('${ds}')" aria-label="${niceDay(ds)}${on?', went to the gym':''}">${d}${
+      otherThings(dayOf(ds))?'<i class="mk"></i>':''}</button>`;
   }
-  const totalMs=sum(D.sessions,x=>(x.end||0)-(x.start||0));
-  const prs=D.exercises.map(e=>({e:e,b:bestEffort(e)})).filter(x=>x.b)
+  const timed=went.map(dayMins).filter(Boolean);
+  const bests=D.exercises.map(e=>({e:e,b:bestSet(e)})).filter(x=>x.b)
     .sort((a,b)=>b.b.date.localeCompare(a.b.date)).slice(0,8);
-
-  return `<div class="top"><h1>${MONS[mo]} ${y}</h1><div class="meta">${D.logs.length} LOGS</div></div>
-  <div class="cal-nav">
-    <button onclick="calMove(-1)" aria-label="Previous month">‹</button>
-    <span class="mo">${trained} trained · ${busy} with something on</span>
+  let h=`<div class="cal-nav"><button onclick="calMove(-1)" aria-label="Previous month">‹</button>
+    <b>${new Date(y,mo,1).toLocaleDateString('en-GB',{month:'long'})}${y!==new Date().getFullYear()?' '+y:''}</b>
     <button onclick="calMove(1)" aria-label="Next month">›</button></div>
-  <div class="dow">${['M','T','W','T','F','S','S'].map(d=>`<div>${d}</div>`).join('')}</div>
+  <div class="dow">${DOW.map(d=>`<div>${d}</div>`).join('')}</div>
   <div class="grid7">${cells}</div>
-  <div class="gnote">Tap any day to see what was on it, or to put something there.</div>
-  <div class="strip">
-    <div><div class="n">${trained}</div><div class="l">TRAINED</div></div>
-    <div><div class="n">${D.sessions.length}</div><div class="l">SESSIONS</div></div>
-    <div><div class="n">${D.sessions.length?fmtMins(totalMs/D.sessions.length):'—'}</div><div class="l">AVERAGE</div></div>
-  </div>
-  <div class="lab">Recent bests</div>
-  ${prs.length?prs.map(x=>`<div class="row"><div class="nm">${esc(x.e.name)}<i>${relDate(x.b.date)}</i></div>
-    <span class="v pos">${fmtKg(x.b.w)}kg × ${x.b.reps}</span></div>`).join('')
-    :`<div class="row"><div class="nm" style="color:var(--mut)">Nothing logged yet</div></div>`}
-  <div class="spacer"></div>`;
-}
-
-function daySheet(ds){
-  const d=dayOf(ds),dt=new Date(ds+'T00:00');
-  const title=DAYS[dt.getDay()]+' '+dt.getDate()+' '+MONS[dt.getMonth()];
-  let h=`<h2>${title}</h2><div class="sub">${
-    dayBusy(d)?`${relDate(ds)} · ${dayBusy(d)} thing${dayBusy(d)>1?'s':''} recorded`
-    :`${relDate(ds)} · nothing recorded`}</div>`;
-
-  if(d.logs.length){
-    h+=`<div class="brk"><div class="bh">Trained · ${d.logs.length} lifts, ${d.sets} sets</div>`;
-    d.logs.forEach(l=>{
-      const e=exById(l.exId);
-      h+=`<div class="kv"><span class="k">${esc(e?e.name:'—')}</span>
-        <span class="v">${(l.sets||[]).map(x=>x.reps).join(', ')}${
-          l.w!=null?' <span style="color:var(--mut);font-weight:600">@ '+fmtKg(l.w)+'kg</span>':''}</span></div>`;
-    });
-    d.sessions.forEach(x=>{
-      h+=`<div class="kv"><span class="k">Session length</span>
-        <span class="v">${fmtMins((x.end||0)-(x.start||0))}</span></div>`;
-    });
-    h+=`</div>`;
-  }
-  const money_=[].concat(
-    d.spends.map(x=>['Spent · '+(x.kind==='food'?'food':'fuel')+(x.note?' · '+x.note:''),x.amount]),
-    d.fuel.map(f=>['Fuel · '+(+f.litres||0).toFixed(1)+'L at '+(+f.odo||0).toLocaleString('en-GB')+' mi',f.cost]),
-    d.service.map(v=>['Car · '+v.name,v.cost]));
-  if(money_.length){
-    h+=`<div class="brk"><div class="bh">Money</div>`;
-    money_.forEach(([k,v])=>{h+=`<div class="kv"><span class="k">${esc(k)}</span>
-      <span class="v">${money(v,true)}</span></div>`;});
-    h+=`</div>`;
-  }
-  h+=`<div class="brk"><div class="bh">Written down</div>`;
-  if(d.entries.length)d.entries.forEach(e=>{
-    const t=new Date(e.ts);
-    h+=`<div class="kv"><span class="k">${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')} · ${esc(e.text)}</span>
-      <span class="v">${e.amount!=null?money(e.amount,e.amount%1!==0):''}
-      <button onclick="delEntryFrom('${e.id}','${ds}')" aria-label="Remove"
-        style="color:var(--dim);padding-left:9px;font-weight:700">✕</button></span></div>`;
+  <div class="sadd">${ASK
+    ?`<input id="when" type="date" aria-label="Day you went" max="${today()}" value="${ymd(new Date(Date.now()-86400000))}">
+      <button class="go" onclick="openWhen()">Open day</button>`
+    :'<button onclick="ASK=true;render()">Add a missed session</button>'}</div>
+  <h2 class="part">${plural(went.length,'session')}${timed.length?', '+fmtLen(Math.round(sum(timed)/timed.length))+' on average':''}</h2>`;
+  went.forEach(ds=>{
+    const d=dayOf(ds),n=dayMins(ds);
+    h+=`<button class="lf two" onclick="openDay('${ds}')"><span><b>${niceDay(ds)}</b>
+      <small>${inOrder(d.logs).map(l=>{const e=exById(l.exId);return e?esc(e.name):'';}).filter(Boolean).join(', ')||'No lifts recorded'}</small></span>
+      <small>${liveOn(ds)?'There now':n?fmtLen(n):''}</small></button>`;
   });
-  else h+=`<div class="kv"><span class="k" style="color:var(--dim)">Nothing written on this day</span></div>`;
-  h+=`<div class="ef" style="margin-top:12px"><label>Add something to this day</label>
-      <input id="day-t" placeholder="Booked the service · Bought running shoes £68"
-        onkeydown="if(event.key==='Enter')addOnDay('${ds}')"></div>
-    <div class="srow"><button class="sbtn solid" onclick="addOnDay('${ds}')">Add it</button></div></div>
-    <div class="srow"><button class="sbtn" onclick="closeSheet()">Done</button></div>`;
-  openSheet(h);
+  if(bests.length)h+=`<h2 class="part">Recent bests</h2>`+bests.map(x=>`<div class="row"><div class="nm">${esc(x.e.name)}<i>${
+      relDate(x.b.date)}</i></div><span class="v pos">${fmtSet(x.e,x.b)}</span></div>`).join('');
+  return h+`<div class="spacer"></div>`;
 }
-/* Same parser as the day page, so "£68 running shoes" files itself the same
-   way whether it is typed today or against a date last March. */
-function addOnDay(ds){
-  const el=document.getElementById('day-t');
-  const t=(el.value||'').trim();
-  if(!t){toast('Type something first');return;}
-  const p=parseEntry(t);
-  const noon=new Date(ds+'T12:00').getTime();
-  D.entries.push({id:uid('e'),date:ds,ts:noon+D.entries.filter(e=>e.date===ds).length,
-                  text:p.text,amount:p.amount});
-  save();haptic(8);toast('Added to '+relDate(ds));daySheet(ds);
-}
-function delEntryFrom(id,ds){
-  const i=D.entries.findIndex(e=>e.id===id);if(i<0)return;
-  D.entries.splice(i,1);save();haptic(6);daySheet(ds);
-}
-
+function openWhen(){const v=$id('when').value;if(v&&v<=today())openDay(v);else $id('when').focus();}
 function calMove(d){
   const m=CALM||new Date();
   CALM=new Date(m.getFullYear(),m.getMonth()+d,1);render();haptic(4);
+}
+function openDay(ds){
+  const d=new Date(ds+'T00:00');
+  TAB='health';HSUB='cal';SDAY=ds;ADDTO=null;SHUT=true;ASK=SEEK=false;Q='';HOLD=0;calmPanel();
+  CALM=new Date(d.getFullYear(),d.getMonth(),1);
+  render();haptic(5);$id('app').scrollTop=0;
+}
+/* The same list and the same panel, pointed at another day. */
+function addLifts(ds){
+  HSUB='gym';SDAY=null;ADDTO=ds===today()?null:ds;SEL=null;JUMP=Q='';SEEK=false;calmPanel();
+  render();haptic(5);$id('app').scrollTop=0;ANCHOR=0;
+}
+
+function renderDay(){
+  const ds=SDAY,d=dayOf(ds),live=liveOn(ds),mins=dayMins(ds);
+  let h=`<div class="find day"><button onclick="setSub('cal')">‹ Sessions</button><b>${niceDay(ds)}</b></div>`;
+  if(trainedOn(ds)){
+    const by={};
+    d.logs.forEach(l=>{const e=exById(l.exId);if(e)by[e.cat]=(by[e.cat]||0)+l.sets.length;});
+    const cats=CATS.filter(c=>by[c]);
+    h+=`<div class="slen"><span>${d.logs.length?plural(d.logs.length,'lift')+', '+plural(d.sets,'set'):'No lifts recorded'}${
+        cats.length>1?`<i>${cats.map(c=>c[0]+c.slice(1).toLowerCase()+' '+by[c]).join(', ')}</i>`:''}</span>
+      ${live?'<b>There now</b>':`<label><input type="number" inputmode="numeric" min="0" max="600" placeholder="–"
+        aria-label="Length in minutes" value="${mins||''}" onchange="setMins('${ds}',this.value)">min</label>`}</div>`;
+    inOrder(d.logs).forEach(l=>{
+      const e=exById(l.exId);if(!e)return;
+      h+=`<button class="lf two${!SHUT&&e.id===SEL?' sel':''}" onclick="pickLift('${e.id}')">
+        <span><b>${esc(e.name)}</b><small>${fmtSets(e,setsOf(l))}</small></span><small>Change</small></button>`;
+    });
+    h+=`<div class="sadd"><button class="go" onclick="addLifts('${ds}')">Add a lift</button>
+      <button onclick="deleteSession('${ds}')">Delete session</button></div>`;
+  }else if(ds<=today())
+    h+=`<div class="empty" style="padding-bottom:14px"><h3>No gym recorded</h3></div>
+      <div class="sadd"><button class="go" onclick="addLifts('${ds}')">Add lifts</button>
+      <button onclick="markGym('${ds}')">I went, no details</button></div>`;
+
+  const paid=[].concat(
+    d.spends.map(x=>[(x.kind==='food'?'Food':'Fuel')+(x.note?' · '+x.note:''),x.amount]),
+    d.fuel.map(f=>['Fuel · '+(+f.litres||0).toFixed(1)+'L at '+(+f.odo||0).toLocaleString('en-GB')+' mi',f.cost]),
+    d.service.map(v=>['Car · '+v.name,v.cost]));
+  h+=`<h2 class="part">Notes and spending</h2>`;
+  paid.forEach(([k,v])=>{h+=`<div class="row"><div class="nm">${esc(k)}</div><span class="v">${money(v,true)}</span></div>`;});
+  d.entries.forEach(e=>{h+=`<div class="ent"><span class="tx">${esc(e.text)}</span>
+    ${e.amount!=null?`<span class="am">${money(e.amount,e.amount%1!==0)}</span>`:''}
+    <button class="rm" onclick="delEntry('${e.id}')" aria-label="Delete entry">✕</button></div>`;});
+  return h+`<form class="sadd" onsubmit="addOnDay(event,'${ds}')"><input id="day-t" class="tx" autocomplete="off"
+      aria-label="Add a note or a spend" placeholder="A note, or £68 running shoes"><button class="go" style="flex:0 0 78px">Add</button></form>
+    <div class="spacer"></div>`;
+}
+/* Nothing is redrawn here either, for the same reason as the weight. */
+function setMins(ds,v){
+  const n=clamp(parseInt(v)||0,0,600),s=sessionsOn(ds);
+  if(!s.length){if(n)D.sessions.push({id:uid('s'),date:ds,start:null,end:null,mins:n});}
+  else s.forEach((x,i)=>{x.mins=i?0:n;});
+  save();
+}
+function markGym(ds){
+  D.sessions.push({id:uid('s'),date:ds,start:null,end:null});
+  save();haptic(8);render();
+}
+function deleteSession(ds){
+  const logs=D.logs.filter(l=>l.date===ds),ss=sessionsOn(ds),live=liveOn(ds)?D.workout:null;
+  D.logs=D.logs.filter(l=>l.date!==ds);D.sessions=D.sessions.filter(x=>x.date!==ds);
+  if(live){D.workout=null;SW={run:false,t0:0};}
+  save();setSub('cal');
+  toast('Session deleted',()=>{
+    D.logs=D.logs.concat(logs);D.sessions=D.sessions.concat(ss);if(live)D.workout=live;
+    save();render();});
+}
+/* Same parser as Home, so "£68 running shoes" files itself the same way whether
+   it is typed today or against a date last March. */
+function addOnDay(ev,ds){
+  ev.preventDefault();
+  const t=($id('day-t').value||'').trim();
+  if(!t){$id('day-t').focus();return;}
+  const p=parseEntry(t),noon=new Date(ds+'T12:00').getTime();
+  D.entries.push({id:uid('e'),date:ds,ts:noon+D.entries.filter(e=>e.date===ds).length,text:p.text,amount:p.amount});
+  save();haptic(8);render();
 }
 
 /* ── nutrition ───────────────────────────────────────────────── */
@@ -3179,13 +3232,13 @@ function convertToApr(){
 }
 
 /* ── training ────────────────────────────────────────────────── */
-function editExercise(id){
+function editExercise(id,name){
   const ex=id?exById(id):null;
   form({
     title:ex?ex.name:'New lift',
     sub:'Category and body part decide where it sits in the sheet. Equipment sets the step size when you nudge the weight.',
     value:ex?JSON.parse(JSON.stringify(ex))
-             :{id:null,name:'',cat:'PUSH',bp:'CHEST',type:'barbell',rec:null,w:null,note:'',hidden:false},
+             :{id:null,name:name||'',cat:'PUSH',bp:'CHEST',type:'barbell',rec:null,w:null,note:'',hidden:false},
     fields:[
       {k:'name',label:'Name'},
       {k:'cat',label:'Group',type:'select',opts:CATS.map(c=>({k:c,label:c}))},
@@ -3203,17 +3256,16 @@ function editExercise(id){
       if(!String(v.name||'').trim()){toast('Give it a name');return false;}
       v.hidden=(String(v.hidden)==='true');
       if(v.id){const i=D.exercises.findIndex(x=>x.id===v.id);D.exercises[i]=v;}
-      else{v.id=uid('x');D.exercises.push(v);}
-      delete DRAFTS[v.id];
+      else{v.id=uid('x');D.exercises.push(v);SEL=v.id;SEEK=false;Q='';}
     },
     /* Catalogue lifts come back on the next load, so hide rather than
        delete — otherwise "delete" looks broken. */
     del:ex?(v=>{
       if(CAT.some(c=>c.id===v.id)){
-        const e=exById(v.id);e.hidden=true;OPEN=null;
+        const e=exById(v.id);e.hidden=true;SEL=null;
         return null;
       }
-      OPEN=null;return pull(D.exercises,v.id);
+      SEL=null;return pull(D.exercises,v.id);
     }):null
   });
 }
@@ -3568,18 +3620,22 @@ function resetAll(){
   attachCatalogue();save();closeSheet();render();toast('Erased — Settings can put it back');
 }
 
-/* Tapping a figure should let you type over it, not make you clear it first. */
+/* Tapping a figure should let you type over it, not make you clear it first.
+   The tap that focuses a box also drops a cursor into it as the finger lifts, so
+   the selection is made again on that same tap. A second tap places the cursor. */
+let FRESH=null;
+const pickAll=t=>{try{t.select();}catch(_){}};
 document.addEventListener('focusin',e=>{
-  const t=e.target;
-  if(t&&t.matches&&t.matches('input[type=number],input.selall'))
-    setTimeout(()=>{try{t.select();}catch(_){}} ,0);
+  const t=e.target;FRESH=null;
+  if(t&&t.matches&&t.matches('input[type=number],input.selall')){FRESH=t;setTimeout(()=>pickAll(t),0);}
 });
+document.addEventListener('click',e=>{if(FRESH&&e.target===FRESH)pickAll(FRESH);FRESH=null;});
 
 /* ═══ boot ════════════════════════════════════════════════════ */
 /* Pinch to zoom the exercise sheet. The page itself cannot zoom — that is what
    kept dragging the top bar and the tab bar around — so this scales one element
    and leaves the furniture alone. */
-const sheetZoom=()=>{const z=+D.settings.sheetZoom;return z>=0.7&&z<=2.2?z:1;};
+const listZoom=()=>{const z=+D.settings.listZoom;return z>=0.7&&z<=2.2?z:1;};
 let PZ=null;
 (function(){
   const app=document.getElementById('app');
@@ -3588,7 +3644,7 @@ let PZ=null;
     if(e.touches.length!==2)return;
     const el=e.target&&e.target.closest?e.target.closest('.pinch'):null;
     if(!el)return;
-    PZ={el:el,d0:gap(e.touches)||1,z0:sheetZoom(),live:0};
+    PZ={el:el,d0:gap(e.touches)||1,z0:listZoom(),live:0};
   },{passive:true});
   app.addEventListener('touchmove',e=>{
     if(!PZ||e.touches.length!==2)return;
@@ -3598,7 +3654,7 @@ let PZ=null;
   },{passive:false});
   const settle=()=>{
     if(!PZ)return;
-    if(PZ.live){D.settings.sheetZoom=Math.round(PZ.live*100)/100;save();}
+    if(PZ.live){D.settings.listZoom=Math.round(PZ.live*100)/100;save();}
     PZ=null;
   };
   app.addEventListener('touchend',settle);
@@ -3606,7 +3662,15 @@ let PZ=null;
 })();
 
 load();render();
-window.addEventListener('pageshow',()=>{if(TAB==='home')render();});
+let SEEN=today();
+function wake(){
+  if(document.hidden)return;
+  const turned=SEEN!==today();
+  if(turned){SEEN=today();closeStaleWorkout();save();}
+  if(turned||TAB==='home')render();
+}
+window.addEventListener('pageshow',wake);
+document.addEventListener('visibilitychange',wake);
 if('serviceWorker' in navigator)
   window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 

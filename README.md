@@ -6,11 +6,14 @@ the browser on that device.
 
 ## What it does
 
-**Home is the day's page, not a dashboard.** A dashboard is read-only, and
-read-only things go stale. Capture sits at the top: write a line, and if it
-has a `£` in it the app files it as a spend — everything else keeps as a note.
-Below that: your net for the month, what needs you today, this week's training,
-and the next seven days of bills.
+**Home answers two questions and then gets out of the way.** What do I need for
+the next seven days, and what do I need to the end of the month: the bills still
+to leave, with the same figure including food and fuel underneath. The week
+crosses into next month when the days do, and a yearly bill counts when it lands
+in the window. Below that, the last fourteen days at the gym as squares, one
+column per weekday, with a button that starts a session. Then the week's bills,
+anything with a date on it that needs you, the pinned goal, and a line to write
+something down — put a `£` in it and it files as a spend.
 
 **Money** is ordered by the questions, not by the data. What is left to pay this
 month is the headline, and under it the two figures a turn-based game would
@@ -94,27 +97,31 @@ in whichever of borrowed / payment / term / rate you don't have — including th
 APR nobody ever puts in writing. Promotional 0% periods and final balloon
 payments are handled.
 
-**Health** holds three pages behind one tab — the sheet, the calendar, the food.
+**Health** holds three pages behind one tab — the gym, the sessions, the food.
 
-The sheet is 102 lifts grouped by muscle, four columns wide: the name, the
-one-rep max, **the working weight** — a percentage of that max, 65% by default,
-changed once in the header and every lift follows — and what you actually did.
-Opening a lift gives you a weight already set to the working figure and a row of
-boxes; type reps into one and the set is logged. No commit step, no dialog.
-Clearing a box removes it again.
+**Gym** is a list of 102 lifts by muscle and nothing else, because its only job is
+finding one. Tap a lift and a panel opens at the bottom with the weight already
+set to what you used last time. Tap the reps you did and the set is logged: one
+tap a set, no keyboard, no commit step. Tap a logged set to change or remove it.
+Timed lifts log seconds, or run a stopwatch; cardio logs minutes.
 
-Along the bottom sits the bar you use between sets rather than at the end: a
-**countdown** you set the length of before you start, which counts past zero
-rather than stopping so an overrun is visible; a **stopwatch** for anything you
-want to time on the spot, which also restarts itself each time you log a set, so
-it doubles as the rest clock; and between them a running **tally of lifts and
-sets per muscle group**, so "have I done enough legs today" has an answer on
-screen. Cancelling the timer drops the session and keeps every set you logged.
+Small above the weight sit **last**, **best** and **target**, and history, notes
+and the one-rep max are one tap further. The target holds until every set hits
+the rep goal, then steps the weight up. A lift that has never been logged starts
+from the spreadsheet's figures, or failing those a share of its one-rep max — 65%
+unless changed in Settings. The one-rep max is worked out from the sets rather
+than written back, so a mistyped set leaves nothing behind once it is corrected.
 
-The calendar is a month of squares you can tap: each one opens what was on that
-day — the lifts and sets, the session length, anything spent — and lets you put
-something there yourself. Useful for the things no other page holds: when the
-service was booked, when the shoes were bought, when you last did a thing.
+Scroll on to the next lift and the panel tucks itself away. Under it is one thin
+line: time left, rest since the last set, finish. **Start gym** marks the day as
+trained straight away, so a visit counts even if you log nothing or forget to
+finish. Logging a set starts it too.
+
+**Sessions** is a month of squares and the visits under it. Open a day to see
+what was lifted and for how long, and put it right with the same panel: change a
+set, add a lift, correct the length, or delete the visit. Missed one? Open the day
+and add the lifts, or just say you went. The day also holds its notes and spending
+— when the service was booked, when the shoes were bought.
 
 Plus recent bests, macro targets, recipes and a shopping list.
 
